@@ -39,10 +39,10 @@ public class MunecoRagdollSack : MonoBehaviour
         Material matMetalCremallera = CrearMaterialMetalPBR(new Color(0.78f, 0.78f, 0.82f));
 
         PhysicsMaterial physTela = new PhysicsMaterial("TelaSack_Phys");
-        physTela.dynamicFriction = 0.44f;
-        physTela.staticFriction = 0.50f;
-        physTela.bounciness = 0.08f;
-        physTela.frictionCombine = PhysicsMaterialCombine.Average;
+        physTela.dynamicFriction = 0.95f;
+        physTela.staticFriction = 1.0f;
+        physTela.bounciness = 0.0f;
+        physTela.frictionCombine = PhysicsMaterialCombine.Maximum;
 
         switch (tipoAccesorio)
         {
@@ -84,6 +84,46 @@ public class MunecoRagdollSack : MonoBehaviour
 
             case "Abeja":
                 ConstruirAbejaGordita(raiz.transform, componente, matTelaPBR, matCosturaPBR, matBotonPBR, physTela);
+                break;
+
+            case "Totoro":
+                ConstruirTotoro(raiz.transform, componente, matTelaPBR, matCosturaPBR, matBotonPBR, physTela);
+                break;
+
+            case "Pikachu":
+                ConstruirPikachu(raiz.transform, componente, matTelaPBR, matBotonPBR, physTela);
+                break;
+
+            case "HelloKitty":
+                ConstruirHelloKitty(raiz.transform, componente, matTelaPBR, matBotonPBR, physTela);
+                break;
+
+            case "Pochita":
+                ConstruirPochita(raiz.transform, componente, matTelaPBR, matBotonPBR, matMetalCremallera, physTela);
+                break;
+
+            case "Chopper":
+                ConstruirChopper(raiz.transform, componente, matTelaPBR, matBotonPBR, physTela);
+                break;
+
+            case "Kirby":
+                ConstruirKirby(raiz.transform, componente, matTelaPBR, matBotonPBR, physTela);
+                break;
+
+            case "Stitch":
+                ConstruirStitch(raiz.transform, componente, matTelaPBR, matBotonPBR, physTela);
+                break;
+
+            case "Snoopy":
+                ConstruirSnoopy(raiz.transform, componente, matTelaPBR, matBotonPBR, physTela);
+                break;
+
+            case "BMO":
+                ConstruirBMO(raiz.transform, componente, matTelaPBR, matBotonPBR, physTela);
+                break;
+
+            case "Grogu":
+                ConstruirGrogu(raiz.transform, componente, matTelaPBR, matBotonPBR, physTela);
                 break;
 
             default:
@@ -134,7 +174,7 @@ public class MunecoRagdollSack : MonoBehaviour
     }
 
     // =========================================================================
-    // 2. SQUISHMALLOW (Cuerpo huevo ultra-esponjoso + orejitas + barriga crema)
+    // 2. SQUISHMALLOW
     // =========================================================================
     static void ConstruirSquishmallow(
         Transform raiz, MunecoRagdollSack comp,
@@ -150,7 +190,7 @@ public class MunecoRagdollSack : MonoBehaviour
     }
 
     // =========================================================================
-    // 3. JELLYCAT AMUSEABLES (Aguacate sonriente con hueso y patitas de pana)
+    // 3. JELLYCAT AMUSEABLES
     // =========================================================================
     static void ConstruirJellycatAguacate(
         Transform raiz, MunecoRagdollSack comp,
@@ -174,7 +214,7 @@ public class MunecoRagdollSack : MonoBehaviour
     }
 
     // =========================================================================
-    // 4. AJOLOTE PASTEL (6 branquias plumosas rosadas + cola anfibia)
+    // 4. AJOLOTE PASTEL
     // =========================================================================
     static void ConstruirAjolote(
         Transform raiz, MunecoRagdollSack comp,
@@ -188,7 +228,6 @@ public class MunecoRagdollSack : MonoBehaviour
         GameObject cabeza = CrearParteFisica("Cabeza_Ajolote", raiz, new Vector3(0f, 0.25f, 0.01f), new Vector3(0.32f, 0.24f, 0.26f), 0.32f, matCuerpoPastel, phys, PrimitiveType.Sphere);
         UnirConJoint(cabeza, comp.torsoRb, new Vector3(0f, -0.42f, 0f), 26f);
 
-        // 3 pares de branquias laterales
         float[] alturasBranquia = { 0.24f, 0.02f, -0.20f };
         for (int i = 0; i < 3; i++)
         {
@@ -217,7 +256,6 @@ public class MunecoRagdollSack : MonoBehaviour
         GameObject torso = CrearParteFisica("Torso_Capibara", raiz, Vector3.zero, new Vector3(0.27f, 0.28f, 0.24f), 0.48f, matMarronCapi, phys);
         comp.torsoRb = torso.GetComponent<Rigidbody>();
 
-        // Mochila de tortuga en la espalda (-Z)
         CrearDetalleVisual("Mochila_Tortuga_Borde", torso.transform, new Vector3(0f, 0.04f, -0.46f), new Vector3(0.76f, 0.68f, 0.24f), matBordeCaparazon, PrimitiveType.Sphere);
         CrearDetalleVisual("Mochila_Tortuga_Caparazon", torso.transform, new Vector3(0f, 0.04f, -0.54f), new Vector3(0.66f, 0.58f, 0.28f), matCaparazonVerde, PrimitiveType.Sphere);
 
@@ -226,7 +264,6 @@ public class MunecoRagdollSack : MonoBehaviour
 
         CrearDetalleVisual("Oreja_Capi_I", cabeza.transform, new Vector3(-0.34f, 0.44f, -0.10f), new Vector3(0.16f, 0.20f, 0.12f), matMarronCapi, PrimitiveType.Sphere);
         CrearDetalleVisual("Oreja_Capi_D", cabeza.transform, new Vector3(0.34f, 0.44f, -0.10f), new Vector3(0.16f, 0.20f, 0.12f), matMarronCapi, PrimitiveType.Sphere);
-        // Ojos relajados (entrecerrados horizontales)
         CrearDetalleVisual("Ojo_Capi_I", cabeza.transform, new Vector3(-0.24f, 0.14f, 0.46f), new Vector3(0.24f, 0.07f, 0.08f), matOjos);
         CrearDetalleVisual("Ojo_Capi_D", cabeza.transform, new Vector3(0.24f, 0.14f, 0.46f), new Vector3(0.24f, 0.07f, 0.08f), matOjos);
         CrearDetalleVisual("Hocico_Capi", cabeza.transform, new Vector3(0f, -0.10f, 0.48f), new Vector3(0.34f, 0.22f, 0.12f), matCrema, PrimitiveType.Sphere);
@@ -235,7 +272,7 @@ public class MunecoRagdollSack : MonoBehaviour
     }
 
     // =========================================================================
-    // 6. PALM PALS DE AURORA (Mini peluche compacto relleno de bolitas)
+    // 6. PALM PALS DE AURORA
     // =========================================================================
     static void ConstruirPalmPal(
         Transform raiz, MunecoRagdollSack comp,
@@ -253,7 +290,7 @@ public class MunecoRagdollSack : MonoBehaviour
     }
 
     // =========================================================================
-    // 7. CINNAMOROLL SANRIO (Perrito blanco con orejas largas caidas y mejillas)
+    // 7. CINNAMOROLL SANRIO
     // =========================================================================
     static void ConstruirCinnamoroll(
         Transform raiz, MunecoRagdollSack comp,
@@ -267,7 +304,6 @@ public class MunecoRagdollSack : MonoBehaviour
         GameObject cabeza = CrearParteFisica("Cabeza_Cinna", raiz, new Vector3(0f, 0.24f, 0.01f), new Vector3(0.32f, 0.24f, 0.25f), 0.34f, matBlancoNube, phys, PrimitiveType.Sphere);
         UnirConJoint(cabeza, comp.torsoRb, new Vector3(0f, -0.42f, 0f), 26f);
 
-        // Orejas largas articuladas estilo Cinnamoroll
         GameObject orejaI = CrearParteFisica("Oreja_Larga_I", raiz, new Vector3(-0.24f, 0.16f, 0f), new Vector3(0.10f, 0.28f, 0.07f), 0.12f, matBlancoNube, phys);
         UnirConJoint(orejaI, cabeza.GetComponent<Rigidbody>(), new Vector3(0.15f, 0.42f, 0f), 45f);
 
@@ -282,7 +318,7 @@ public class MunecoRagdollSack : MonoBehaviour
     }
 
     // =========================================================================
-    // 8. PULPO REVERSIBLE PASTEL (Cabeza cupula bicolor + 6 tentaculos)
+    // 8. PULPO REVERSIBLE PASTEL
     // =========================================================================
     static void ConstruirPulpoReversible(
         Transform raiz, MunecoRagdollSack comp,
@@ -306,7 +342,7 @@ public class MunecoRagdollSack : MonoBehaviour
     }
 
     // =========================================================================
-    // 9. MEWAII GATO LARGO (Long Cat en dos segmentos ragdoll alargados)
+    // 9. MEWAII GATO LARGO
     // =========================================================================
     static void ConstruirGatoLargo(
         Transform raiz, MunecoRagdollSack comp,
@@ -327,7 +363,7 @@ public class MunecoRagdollSack : MonoBehaviour
     }
 
     // =========================================================================
-    // 10. PELUCHE DE BOBA / TE DE BURBUJAS (Vaso + tapa + pajita + perlas)
+    // 10. PELUCHE DE BOBA
     // =========================================================================
     static void ConstruirBobaTea(
         Transform raiz, MunecoRagdollSack comp,
@@ -343,7 +379,6 @@ public class MunecoRagdollSack : MonoBehaviour
         GameObject pajita = CrearDetalleVisual("Pajita_Boba", vaso.transform, new Vector3(0.14f, 0.78f, 0f), new Vector3(0.16f, 0.48f, 0.16f), matPajita, PrimitiveType.Cylinder);
         pajita.transform.localRotation = Quaternion.Euler(0f, 0f, -14f);
 
-        // Perlas de tapioca inferiores
         CrearDetalleVisual("Perla_1", vaso.transform, new Vector3(-0.22f, -0.34f, 0.42f), new Vector3(0.16f, 0.16f, 0.12f), matPerla, PrimitiveType.Sphere);
         CrearDetalleVisual("Perla_2", vaso.transform, new Vector3(0.04f, -0.38f, 0.45f), new Vector3(0.16f, 0.16f, 0.12f), matPerla, PrimitiveType.Sphere);
         CrearDetalleVisual("Perla_3", vaso.transform, new Vector3(0.26f, -0.32f, 0.40f), new Vector3(0.16f, 0.16f, 0.12f), matPerla, PrimitiveType.Sphere);
@@ -352,7 +387,7 @@ public class MunecoRagdollSack : MonoBehaviour
     }
 
     // =========================================================================
-    // 11. ABEJA GORDITA (Cuerpo ovalado amarillo + rayas oscuras + alitas)
+    // 11. ABEJA GORDITA
     // =========================================================================
     static void ConstruirAbejaGordita(
         Transform raiz, MunecoRagdollSack comp,
@@ -373,6 +408,323 @@ public class MunecoRagdollSack : MonoBehaviour
         alaD.transform.localRotation = Quaternion.Euler(0f, 0f, 22f);
 
         AñadirCaraBasica(cuerpo.transform, matOjos, matRayaOscura, 0.48f, 0.14f);
+    }
+
+    // =========================================================================
+    // 12. TOTORO (Espiritu del bosque gris gordito con barriga crema y bigotes)
+    // =========================================================================
+    static void ConstruirTotoro(
+        Transform raiz, MunecoRagdollSack comp,
+        Material matGrisTotoro, Material matBarrigaCrema, Material matOjos, PhysicsMaterial phys)
+    {
+        Material matBlancoOjo = CrearMaterialTelaSackPBR(new Color(0.96f, 0.96f, 0.95f));
+
+        GameObject cuerpo = CrearParteFisica("Cuerpo_Totoro", raiz, Vector3.zero, new Vector3(0.36f, 0.38f, 0.32f), 0.72f, matGrisTotoro, phys, PrimitiveType.Sphere);
+        comp.torsoRb = cuerpo.GetComponent<Rigidbody>();
+
+        CrearDetalleVisual("Barriga_Totoro", cuerpo.transform, new Vector3(0f, -0.08f, 0.36f), new Vector3(0.68f, 0.62f, 0.34f), matBarrigaCrema, PrimitiveType.Sphere);
+        // Marcas grises en el pecho
+        CrearDetalleVisual("Marca_Totoro_1", cuerpo.transform, new Vector3(-0.14f, 0.04f, 0.51f), new Vector3(0.08f, 0.04f, 0.04f), matGrisTotoro);
+        CrearDetalleVisual("Marca_Totoro_2", cuerpo.transform, new Vector3(0f, 0.06f, 0.52f), new Vector3(0.08f, 0.04f, 0.04f), matGrisTotoro);
+        CrearDetalleVisual("Marca_Totoro_3", cuerpo.transform, new Vector3(0.14f, 0.04f, 0.51f), new Vector3(0.08f, 0.04f, 0.04f), matGrisTotoro);
+
+        // Orejas puntiagudas
+        CrearDetalleVisual("Oreja_Totoro_I", cuerpo.transform, new Vector3(-0.20f, 0.56f, 0f), new Vector3(0.11f, 0.28f, 0.11f), matGrisTotoro, PrimitiveType.Capsule);
+        CrearDetalleVisual("Oreja_Totoro_D", cuerpo.transform, new Vector3(0.20f, 0.56f, 0f), new Vector3(0.11f, 0.28f, 0.11f), matGrisTotoro, PrimitiveType.Capsule);
+
+        // Ojos blancos con pupila negra + bigotes
+        CrearDetalleVisual("Ojo_Blanco_I", cuerpo.transform, new Vector3(-0.18f, 0.24f, 0.43f), new Vector3(0.14f, 0.14f, 0.06f), matBlancoOjo, PrimitiveType.Sphere);
+        CrearDetalleVisual("Ojo_Blanco_D", cuerpo.transform, new Vector3(0.18f, 0.24f, 0.43f), new Vector3(0.14f, 0.14f, 0.06f), matBlancoOjo, PrimitiveType.Sphere);
+        CrearDetalleVisual("Pupila_I", cuerpo.transform, new Vector3(-0.18f, 0.24f, 0.46f), new Vector3(0.06f, 0.06f, 0.04f), matOjos, PrimitiveType.Sphere);
+        CrearDetalleVisual("Pupila_D", cuerpo.transform, new Vector3(0.18f, 0.24f, 0.46f), new Vector3(0.06f, 0.06f, 0.04f), matOjos, PrimitiveType.Sphere);
+        CrearDetalleVisual("Nariz_Totoro", cuerpo.transform, new Vector3(0f, 0.18f, 0.47f), new Vector3(0.10f, 0.05f, 0.05f), matOjos, PrimitiveType.Sphere);
+
+        CrearDetalleVisual("Bigote_I", cuerpo.transform, new Vector3(-0.36f, 0.14f, 0.36f), new Vector3(0.22f, 0.02f, 0.02f), matOjos);
+        CrearDetalleVisual("Bigote_D", cuerpo.transform, new Vector3(0.36f, 0.14f, 0.36f), new Vector3(0.22f, 0.02f, 0.02f), matOjos);
+    }
+
+    // =========================================================================
+    // 13. PIKACHU (Amarillo, orejas con punta negra, mejillas rojas y cola rayo)
+    // =========================================================================
+    static void ConstruirPikachu(
+        Transform raiz, MunecoRagdollSack comp,
+        Material matAmarilloPika, Material matOjos, PhysicsMaterial phys)
+    {
+        Material matNegro = CrearMaterialTelaSackPBR(new Color(0.08f, 0.08f, 0.09f));
+        Material matRojoMejilla = CrearMaterialTelaSackPBR(new Color(0.95f, 0.16f, 0.16f));
+
+        GameObject torso = CrearParteFisica("Torso_Pikachu", raiz, Vector3.zero, new Vector3(0.25f, 0.26f, 0.21f), 0.44f, matAmarilloPika, phys);
+        comp.torsoRb = torso.GetComponent<Rigidbody>();
+
+        GameObject cabeza = CrearParteFisica("Cabeza_Pikachu", raiz, new Vector3(0f, 0.25f, 0.01f), new Vector3(0.29f, 0.25f, 0.25f), 0.34f, matAmarilloPika, phys, PrimitiveType.Sphere);
+        UnirConJoint(cabeza, comp.torsoRb, new Vector3(0f, -0.42f, 0f), 26f);
+
+        // Orejas con puntas negras
+        GameObject orejaI = CrearDetalleVisual("Oreja_Pika_I", cabeza.transform, new Vector3(-0.24f, 0.62f, 0f), new Vector3(0.12f, 0.42f, 0.09f), matAmarilloPika, PrimitiveType.Capsule);
+        orejaI.transform.localRotation = Quaternion.Euler(0f, 0f, 18f);
+        CrearDetalleVisual("Punta_Pika_I", orejaI.transform, new Vector3(0f, 0.34f, 0f), new Vector3(1.02f, 0.34f, 1.02f), matNegro, PrimitiveType.Capsule);
+
+        GameObject orejaD = CrearDetalleVisual("Oreja_Pika_D", cabeza.transform, new Vector3(0.24f, 0.62f, 0f), new Vector3(0.12f, 0.42f, 0.09f), matAmarilloPika, PrimitiveType.Capsule);
+        orejaD.transform.localRotation = Quaternion.Euler(0f, 0f, -18f);
+        CrearDetalleVisual("Punta_Pika_D", orejaD.transform, new Vector3(0f, 0.34f, 0f), new Vector3(1.02f, 0.34f, 1.02f), matNegro, PrimitiveType.Capsule);
+
+        AñadirCaraBasica(cabeza.transform, matOjos, matOjos, 0.47f, 0.14f);
+        CrearDetalleVisual("Mejilla_Pika_I", cabeza.transform, new Vector3(-0.30f, -0.05f, 0.43f), new Vector3(0.15f, 0.15f, 0.07f), matRojoMejilla, PrimitiveType.Sphere);
+        CrearDetalleVisual("Mejilla_Pika_D", cabeza.transform, new Vector3(0.30f, -0.05f, 0.43f), new Vector3(0.15f, 0.15f, 0.07f), matRojoMejilla, PrimitiveType.Sphere);
+
+        // Cola en rayo
+        GameObject cola = CrearDetalleVisual("Cola_Rayo_Pika", torso.transform, new Vector3(0f, 0.10f, -0.52f), new Vector3(0.08f, 0.55f, 0.24f), matAmarilloPika);
+        cola.transform.localRotation = Quaternion.Euler(-28f, 0f, 15f);
+
+        AñadirExtremidadesEstandar(raiz, comp.torsoRb, matAmarilloPika, phys);
+    }
+
+    // =========================================================================
+    // 14. HELLO KITTY (Gatita blanca con peto azul, nariz amarilla y lazo rojo)
+    // =========================================================================
+    static void ConstruirHelloKitty(
+        Transform raiz, MunecoRagdollSack comp,
+        Material matBlancoKitty, Material matOjos, PhysicsMaterial phys)
+    {
+        Material matLazoRojo = CrearMaterialTelaSackPBR(new Color(0.92f, 0.12f, 0.18f));
+        Material matPetoAzul = CrearMaterialTelaSackPBR(new Color(0.20f, 0.44f, 0.84f));
+        Material matNarizAmarilla = CrearMaterialBotonPBR(new Color(0.98f, 0.80f, 0.12f));
+
+        GameObject torso = CrearParteFisica("Torso_Kitty", raiz, Vector3.zero, new Vector3(0.23f, 0.24f, 0.19f), 0.40f, matPetoAzul, phys);
+        comp.torsoRb = torso.GetComponent<Rigidbody>();
+
+        GameObject cabeza = CrearParteFisica("Cabeza_Kitty", raiz, new Vector3(0f, 0.25f, 0.01f), new Vector3(0.32f, 0.24f, 0.25f), 0.34f, matBlancoKitty, phys, PrimitiveType.Sphere);
+        UnirConJoint(cabeza, comp.torsoRb, new Vector3(0f, -0.42f, 0f), 25f);
+
+        // Orejas de gatita
+        CrearDetalleVisual("Oreja_Kitty_I", cabeza.transform, new Vector3(-0.28f, 0.46f, 0f), new Vector3(0.18f, 0.22f, 0.14f), matBlancoKitty);
+        CrearDetalleVisual("Oreja_Kitty_D", cabeza.transform, new Vector3(0.28f, 0.46f, 0f), new Vector3(0.18f, 0.22f, 0.14f), matBlancoKitty);
+
+        // Lazo rojo en oreja izquierda (derecha desde frente)
+        CrearDetalleVisual("Lazo_Kitty_Centro", cabeza.transform, new Vector3(0.26f, 0.38f, 0.26f), new Vector3(0.10f, 0.10f, 0.08f), matLazoRojo, PrimitiveType.Sphere);
+        CrearDetalleVisual("Lazo_Kitty_AlaI", cabeza.transform, new Vector3(0.16f, 0.40f, 0.25f), new Vector3(0.14f, 0.14f, 0.07f), matLazoRojo, PrimitiveType.Sphere);
+        CrearDetalleVisual("Lazo_Kitty_AlaD", cabeza.transform, new Vector3(0.36f, 0.36f, 0.25f), new Vector3(0.14f, 0.14f, 0.07f), matLazoRojo, PrimitiveType.Sphere);
+
+        // Ojos ovalados y nariz amarilla (sin boca)
+        CrearDetalleVisual("Ojo_Kitty_I", cabeza.transform, new Vector3(-0.22f, 0.02f, 0.47f), new Vector3(0.09f, 0.13f, 0.06f), matOjos, PrimitiveType.Sphere);
+        CrearDetalleVisual("Ojo_Kitty_D", cabeza.transform, new Vector3(0.22f, 0.02f, 0.47f), new Vector3(0.09f, 0.13f, 0.06f), matOjos, PrimitiveType.Sphere);
+        CrearDetalleVisual("Nariz_Kitty", cabeza.transform, new Vector3(0f, -0.08f, 0.48f), new Vector3(0.11f, 0.07f, 0.06f), matNarizAmarilla, PrimitiveType.Sphere);
+
+        AñadirExtremidadesEstandar(raiz, comp.torsoRb, matBlancoKitty, phys);
+    }
+
+    // =========================================================================
+    // 15. POCHITA (Perrito naranja con hoja de motosierra y asa negra en el lomo)
+    // =========================================================================
+    static void ConstruirPochita(
+        Transform raiz, MunecoRagdollSack comp,
+        Material matNaranjaPochita, Material matOjos, Material matMetalHoja, PhysicsMaterial phys)
+    {
+        Material matAsaNegra = CrearMaterialTelaSackPBR(new Color(0.12f, 0.12f, 0.14f));
+
+        GameObject cuerpo = CrearParteFisica("Cuerpo_Pochita", raiz, Vector3.zero, new Vector3(0.26f, 0.24f, 0.34f), 0.50f, matNaranjaPochita, phys, PrimitiveType.Sphere);
+        comp.torsoRb = cuerpo.GetComponent<Rigidbody>();
+
+        // Hoja de motosierra frontal
+        CrearDetalleVisual("Hoja_Motosierra", cuerpo.transform, new Vector3(0f, 0.14f, 0.62f), new Vector3(0.08f, 0.22f, 0.54f), matMetalHoja);
+        // Asa negra superior en el lomo
+        CrearDetalleVisual("Asa_Pochita_Sup", cuerpo.transform, new Vector3(0f, 0.64f, -0.05f), new Vector3(0.10f, 0.09f, 0.48f), matAsaNegra);
+        CrearDetalleVisual("Asa_Pochita_Front", cuerpo.transform, new Vector3(0f, 0.52f, 0.16f), new Vector3(0.10f, 0.24f, 0.09f), matAsaNegra);
+        CrearDetalleVisual("Asa_Pochita_Back", cuerpo.transform, new Vector3(0f, 0.52f, -0.26f), new Vector3(0.10f, 0.24f, 0.09f), matAsaNegra);
+
+        // Colita de anilla
+        CrearDetalleVisual("Cola_Anilla_Pochita", cuerpo.transform, new Vector3(0f, 0.12f, -0.54f), new Vector3(0.12f, 0.12f, 0.14f), matAsaNegra, PrimitiveType.Sphere);
+
+        AñadirCaraBasica(cuerpo.transform, matOjos, matOjos, 0.46f, 0.13f, -0.04f);
+
+        // 4 patitas cortas
+        CrearDetalleVisual("Pata_Pochita_FI", cuerpo.transform, new Vector3(-0.26f, -0.44f, 0.24f), new Vector3(0.20f, 0.24f, 0.18f), matNaranjaPochita, PrimitiveType.Capsule);
+        CrearDetalleVisual("Pata_Pochita_FD", cuerpo.transform, new Vector3(0.26f, -0.44f, 0.24f), new Vector3(0.20f, 0.24f, 0.18f), matNaranjaPochita, PrimitiveType.Capsule);
+        CrearDetalleVisual("Pata_Pochita_BI", cuerpo.transform, new Vector3(-0.26f, -0.44f, -0.24f), new Vector3(0.20f, 0.24f, 0.18f), matNaranjaPochita, PrimitiveType.Capsule);
+        CrearDetalleVisual("Pata_Pochita_BD", cuerpo.transform, new Vector3(0.26f, -0.44f, -0.24f), new Vector3(0.20f, 0.24f, 0.18f), matNaranjaPochita, PrimitiveType.Capsule);
+    }
+
+    // =========================================================================
+    // 16. CHOPPER (Reno diminuto con nariz azul y gran gorro rosa con cruz)
+    // =========================================================================
+    static void ConstruirChopper(
+        Transform raiz, MunecoRagdollSack comp,
+        Material matMarronReno, Material matOjos, PhysicsMaterial phys)
+    {
+        Material matGorroRosa = CrearMaterialTelaSackPBR(new Color(0.95f, 0.42f, 0.62f));
+        Material matNarizAzul = CrearMaterialBotonPBR(new Color(0.14f, 0.46f, 0.92f));
+        Material matBlancoCruz = CrearMaterialTelaSackPBR(new Color(0.98f, 0.98f, 0.99f));
+        Material matCuerno = CrearMaterialTelaSackPBR(new Color(0.32f, 0.20f, 0.12f));
+
+        GameObject torso = CrearParteFisica("Torso_Chopper", raiz, Vector3.zero, new Vector3(0.20f, 0.20f, 0.17f), 0.35f, matMarronReno, phys);
+        comp.torsoRb = torso.GetComponent<Rigidbody>();
+
+        GameObject cabeza = CrearParteFisica("Cabeza_Chopper", raiz, new Vector3(0f, 0.23f, 0.01f), new Vector3(0.26f, 0.22f, 0.24f), 0.30f, matMarronReno, phys, PrimitiveType.Sphere);
+        UnirConJoint(cabeza, comp.torsoRb, new Vector3(0f, -0.42f, 0f), 26f);
+
+        // Gran gorro rosa de copa y ala
+        CrearDetalleVisual("Gorro_Chopper_Ala", cabeza.transform, new Vector3(0f, 0.42f, 0f), new Vector3(1.25f, 0.18f, 1.25f), matGorroRosa, PrimitiveType.Cylinder);
+        CrearDetalleVisual("Gorro_Chopper_Copa", cabeza.transform, new Vector3(0f, 0.68f, 0f), new Vector3(0.92f, 0.42f, 0.92f), matGorroRosa, PrimitiveType.Cylinder);
+        // Cruz blanca frontal del gorro
+        CrearDetalleVisual("Cruz_Chopper_V", cabeza.transform, new Vector3(0f, 0.68f, 0.47f), new Vector3(0.08f, 0.24f, 0.05f), matBlancoCruz);
+        CrearDetalleVisual("Cruz_Chopper_H", cabeza.transform, new Vector3(0f, 0.68f, 0.47f), new Vector3(0.24f, 0.08f, 0.05f), matBlancoCruz);
+
+        // Astas laterales
+        CrearDetalleVisual("Cuerno_Chopper_I", cabeza.transform, new Vector3(-0.66f, 0.48f, 0f), new Vector3(0.28f, 0.12f, 0.08f), matCuerno);
+        CrearDetalleVisual("Cuerno_Chopper_D", cabeza.transform, new Vector3(0.66f, 0.48f, 0f), new Vector3(0.28f, 0.12f, 0.08f), matCuerno);
+
+        AñadirCaraBasica(cabeza.transform, matOjos, matOjos, 0.47f, 0.14f);
+        CrearDetalleVisual("Nariz_Azul_Chopper", cabeza.transform, new Vector3(0f, -0.05f, 0.49f), new Vector3(0.14f, 0.11f, 0.10f), matNarizAzul, PrimitiveType.Sphere);
+
+        AñadirExtremidadesEstandar(raiz, comp.torsoRb, matMarronReno, phys);
+    }
+
+    // =========================================================================
+    // 17. KIRBY (Esfera rosada con bracitos cortos y zapatitos rojos)
+    // =========================================================================
+    static void ConstruirKirby(
+        Transform raiz, MunecoRagdollSack comp,
+        Material matRosaKirby, Material matOjosAzules, PhysicsMaterial phys)
+    {
+        Material matZapatoRojo = CrearMaterialTelaSackPBR(new Color(0.88f, 0.14f, 0.22f));
+        Material matMejilla = CrearMaterialTelaSackPBR(new Color(0.95f, 0.36f, 0.56f));
+
+        GameObject esfera = CrearParteFisica("Cuerpo_Kirby", raiz, Vector3.zero, new Vector3(0.32f, 0.31f, 0.31f), 0.58f, matRosaKirby, phys, PrimitiveType.Sphere);
+        comp.torsoRb = esfera.GetComponent<Rigidbody>();
+
+        // Bracitos cortos
+        CrearDetalleVisual("Brazo_Kirby_I", esfera.transform, new Vector3(-0.48f, 0.05f, 0.05f), new Vector3(0.26f, 0.22f, 0.22f), matRosaKirby, PrimitiveType.Sphere);
+        CrearDetalleVisual("Brazo_Kirby_D", esfera.transform, new Vector3(0.48f, 0.05f, 0.05f), new Vector3(0.26f, 0.22f, 0.22f), matRosaKirby, PrimitiveType.Sphere);
+
+        // Zapatitos rojos ovalados
+        CrearDetalleVisual("Zapato_Kirby_I", esfera.transform, new Vector3(-0.24f, -0.45f, 0.14f), new Vector3(0.30f, 0.18f, 0.42f), matZapatoRojo, PrimitiveType.Sphere);
+        CrearDetalleVisual("Zapato_Kirby_D", esfera.transform, new Vector3(0.24f, -0.45f, 0.14f), new Vector3(0.30f, 0.18f, 0.42f), matZapatoRojo, PrimitiveType.Sphere);
+
+        // Ojos altos ovalados y mejillas
+        CrearDetalleVisual("Ojo_Kirby_I", esfera.transform, new Vector3(-0.16f, 0.14f, 0.46f), new Vector3(0.09f, 0.19f, 0.06f), matOjosAzules, PrimitiveType.Sphere);
+        CrearDetalleVisual("Ojo_Kirby_D", esfera.transform, new Vector3(0.16f, 0.14f, 0.46f), new Vector3(0.09f, 0.19f, 0.06f), matOjosAzules, PrimitiveType.Sphere);
+        CrearDetalleVisual("Mejilla_Kirby_I", esfera.transform, new Vector3(-0.28f, 0.02f, 0.44f), new Vector3(0.13f, 0.08f, 0.05f), matMejilla, PrimitiveType.Sphere);
+        CrearDetalleVisual("Mejilla_Kirby_D", esfera.transform, new Vector3(0.28f, 0.02f, 0.44f), new Vector3(0.13f, 0.08f, 0.05f), matMejilla, PrimitiveType.Sphere);
+        CrearDetalleVisual("Boca_Kirby", esfera.transform, new Vector3(0f, -0.08f, 0.48f), new Vector3(0.12f, 0.10f, 0.05f), matZapatoRojo, PrimitiveType.Sphere);
+    }
+
+    // =========================================================================
+    // 18. STITCH (Extraterrestre azul con orejas grandes con interior rosa)
+    // =========================================================================
+    static void ConstruirStitch(
+        Transform raiz, MunecoRagdollSack comp,
+        Material matAzulStitch, Material matOjos, PhysicsMaterial phys)
+    {
+        Material matAzulClaro = CrearMaterialTelaSackPBR(new Color(0.56f, 0.78f, 0.96f));
+        Material matInteriorOreja = CrearMaterialTelaSackPBR(new Color(0.92f, 0.52f, 0.72f));
+        Material matNarizAzulOscuro = CrearMaterialBotonPBR(new Color(0.10f, 0.22f, 0.55f));
+
+        GameObject torso = CrearParteFisica("Torso_Stitch", raiz, Vector3.zero, new Vector3(0.24f, 0.25f, 0.20f), 0.44f, matAzulStitch, phys);
+        comp.torsoRb = torso.GetComponent<Rigidbody>();
+        CrearDetalleVisual("Pecho_Stitch", torso.transform, new Vector3(0f, 0f, 0.42f), new Vector3(0.62f, 0.68f, 0.24f), matAzulClaro, PrimitiveType.Sphere);
+
+        GameObject cabeza = CrearParteFisica("Cabeza_Stitch", raiz, new Vector3(0f, 0.25f, 0.01f), new Vector3(0.30f, 0.24f, 0.26f), 0.34f, matAzulStitch, phys, PrimitiveType.Sphere);
+        UnirConJoint(cabeza, comp.torsoRb, new Vector3(0f, -0.42f, 0f), 26f);
+
+        // Orejas grandes abiertas
+        GameObject orejaI = CrearDetalleVisual("Oreja_Stitch_I", cabeza.transform, new Vector3(-0.56f, 0.36f, 0f), new Vector3(0.46f, 0.22f, 0.08f), matAzulStitch, PrimitiveType.Capsule);
+        orejaI.transform.localRotation = Quaternion.Euler(0f, 0f, 28f);
+        CrearDetalleVisual("Oreja_Int_I", orejaI.transform, new Vector3(0f, 0f, 0.25f), new Vector3(0.75f, 0.65f, 0.65f), matInteriorOreja, PrimitiveType.Capsule);
+
+        GameObject orejaD = CrearDetalleVisual("Oreja_Stitch_D", cabeza.transform, new Vector3(0.56f, 0.36f, 0f), new Vector3(0.46f, 0.22f, 0.08f), matAzulStitch, PrimitiveType.Capsule);
+        orejaD.transform.localRotation = Quaternion.Euler(0f, 0f, -28f);
+        CrearDetalleVisual("Oreja_Int_D", orejaD.transform, new Vector3(0f, 0f, 0.25f), new Vector3(0.75f, 0.65f, 0.65f), matInteriorOreja, PrimitiveType.Capsule);
+
+        AñadirCaraBasica(cabeza.transform, matOjos, matOjos, 0.47f, 0.17f);
+        CrearDetalleVisual("Nariz_Stitch", cabeza.transform, new Vector3(0f, -0.02f, 0.49f), new Vector3(0.20f, 0.14f, 0.09f), matNarizAzulOscuro, PrimitiveType.Sphere);
+
+        AñadirExtremidadesEstandar(raiz, comp.torsoRb, matAzulStitch, phys);
+    }
+
+    // =========================================================================
+    // 19. SNOOPY (Perrito blanco con orejas negras caidas y collar rojo)
+    // =========================================================================
+    static void ConstruirSnoopy(
+        Transform raiz, MunecoRagdollSack comp,
+        Material matBlancoSnoopy, Material matOjos, PhysicsMaterial phys)
+    {
+        Material matNegro = CrearMaterialTelaSackPBR(new Color(0.08f, 0.08f, 0.09f));
+        Material matCollarRojo = CrearMaterialTelaSackPBR(new Color(0.88f, 0.14f, 0.16f));
+
+        GameObject torso = CrearParteFisica("Torso_Snoopy", raiz, Vector3.zero, new Vector3(0.22f, 0.24f, 0.19f), 0.40f, matBlancoSnoopy, phys);
+        comp.torsoRb = torso.GetComponent<Rigidbody>();
+        CrearDetalleVisual("Collar_Snoopy", torso.transform, new Vector3(0f, 0.44f, 0f), new Vector3(0.85f, 0.14f, 0.85f), matCollarRojo, PrimitiveType.Cylinder);
+
+        GameObject cabeza = CrearParteFisica("Cabeza_Snoopy", raiz, new Vector3(0f, 0.24f, 0.04f), new Vector3(0.24f, 0.22f, 0.32f), 0.32f, matBlancoSnoopy, phys, PrimitiveType.Sphere);
+        UnirConJoint(cabeza, comp.torsoRb, new Vector3(0f, -0.42f, -0.08f), 26f);
+
+        // Orejas negras caidas
+        CrearDetalleVisual("Oreja_Snoopy_I", cabeza.transform, new Vector3(-0.46f, -0.05f, -0.05f), new Vector3(0.14f, 0.44f, 0.26f), matNegro, PrimitiveType.Sphere);
+        CrearDetalleVisual("Oreja_Snoopy_D", cabeza.transform, new Vector3(0.46f, -0.05f, -0.05f), new Vector3(0.14f, 0.44f, 0.26f), matNegro, PrimitiveType.Sphere);
+
+        // Nariz negra en la punta del hocico alargado
+        CrearDetalleVisual("Nariz_Snoopy", cabeza.transform, new Vector3(0f, 0.08f, 0.49f), new Vector3(0.16f, 0.13f, 0.12f), matNegro, PrimitiveType.Sphere);
+        CrearDetalleVisual("Ojo_Snoopy_I", cabeza.transform, new Vector3(-0.22f, 0.16f, 0.24f), new Vector3(0.08f, 0.12f, 0.08f), matOjos, PrimitiveType.Sphere);
+        CrearDetalleVisual("Ojo_Snoopy_D", cabeza.transform, new Vector3(0.22f, 0.16f, 0.24f), new Vector3(0.08f, 0.12f, 0.08f), matOjos, PrimitiveType.Sphere);
+
+        AñadirExtremidadesEstandar(raiz, comp.torsoRb, matBlancoSnoopy, phys);
+    }
+
+    // =========================================================================
+    // 20. BMO (Consola retro turquesa con pantalla clara y botones de colores)
+    // =========================================================================
+    static void ConstruirBMO(
+        Transform raiz, MunecoRagdollSack comp,
+        Material matTurquesaBMO, Material matOjos, PhysicsMaterial phys)
+    {
+        Material matPantalla = CrearMaterialTelaSackPBR(new Color(0.76f, 0.94f, 0.84f));
+        Material matBotonAmarillo = CrearMaterialBotonPBR(new Color(0.98f, 0.84f, 0.16f));
+        Material matBotonRojo = CrearMaterialBotonPBR(new Color(0.92f, 0.22f, 0.24f));
+        Material matBotonAzul = CrearMaterialBotonPBR(new Color(0.22f, 0.56f, 0.94f));
+
+        GameObject caja = CrearParteFisica("Cuerpo_BMO", raiz, Vector3.zero, new Vector3(0.25f, 0.31f, 0.18f), 0.54f, matTurquesaBMO, phys, PrimitiveType.Cube);
+        comp.torsoRb = caja.GetComponent<Rigidbody>();
+
+        // Pantalla frontal
+        CrearDetalleVisual("Pantalla_BMO", caja.transform, new Vector3(0f, 0.20f, 0.49f), new Vector3(0.76f, 0.42f, 0.06f), matPantalla);
+        AñadirCaraBasica(caja.transform, matOjos, matOjos, 0.52f, 0.09f, 0.23f);
+
+        // Cruceta y botones inferiores
+        CrearDetalleVisual("Cruceta_BMO_H", caja.transform, new Vector3(-0.22f, -0.20f, 0.51f), new Vector3(0.20f, 0.06f, 0.05f), matBotonAmarillo);
+        CrearDetalleVisual("Cruceta_BMO_V", caja.transform, new Vector3(-0.22f, -0.20f, 0.51f), new Vector3(0.06f, 0.20f, 0.05f), matBotonAmarillo);
+        CrearDetalleVisual("Boton_Rojo_BMO", caja.transform, new Vector3(0.22f, -0.16f, 0.51f), new Vector3(0.11f, 0.11f, 0.06f), matBotonRojo, PrimitiveType.Sphere);
+        CrearDetalleVisual("Boton_Azul_BMO", caja.transform, new Vector3(0.12f, -0.28f, 0.51f), new Vector3(0.09f, 0.09f, 0.06f), matBotonAzul, PrimitiveType.Sphere);
+
+        AñadirExtremidadesEstandar(raiz, comp.torsoRb, matTurquesaBMO, phys);
+    }
+
+    // =========================================================================
+    // 21. GROGU / BABY YODA (Tunicas beige, cabecita verde y orejas largas)
+    // =========================================================================
+    static void ConstruirGrogu(
+        Transform raiz, MunecoRagdollSack comp,
+        Material matVerdeGrogu, Material matOjos, PhysicsMaterial phys)
+    {
+        Material matTunicaBeige = CrearMaterialTelaSackPBR(new Color(0.78f, 0.68f, 0.52f));
+        Material matCuelloBeige = CrearMaterialTelaSackPBR(new Color(0.86f, 0.78f, 0.64f));
+
+        GameObject tunica = CrearParteFisica("Tunica_Grogu", raiz, Vector3.zero, new Vector3(0.25f, 0.25f, 0.21f), 0.44f, matTunicaBeige, phys);
+        comp.torsoRb = tunica.GetComponent<Rigidbody>();
+        CrearDetalleVisual("Cuello_Tunica_Grogu", tunica.transform, new Vector3(0f, 0.42f, 0f), new Vector3(0.95f, 0.22f, 0.95f), matCuelloBeige, PrimitiveType.Cylinder);
+
+        GameObject cabeza = CrearParteFisica("Cabeza_Grogu", raiz, new Vector3(0f, 0.23f, 0.01f), new Vector3(0.28f, 0.21f, 0.24f), 0.30f, matVerdeGrogu, phys, PrimitiveType.Sphere);
+        UnirConJoint(cabeza, comp.torsoRb, new Vector3(0f, -0.42f, 0f), 25f);
+
+        // Orejas puntiagudas horizontales
+        GameObject orejaI = CrearDetalleVisual("Oreja_Grogu_I", cabeza.transform, new Vector3(-0.66f, 0.05f, 0f), new Vector3(0.58f, 0.20f, 0.08f), matVerdeGrogu, PrimitiveType.Capsule);
+        orejaI.transform.localRotation = Quaternion.Euler(0f, 0f, -8f);
+        GameObject orejaD = CrearDetalleVisual("Oreja_Grogu_D", cabeza.transform, new Vector3(0.66f, 0.05f, 0f), new Vector3(0.58f, 0.20f, 0.08f), matVerdeGrogu, PrimitiveType.Capsule);
+        orejaD.transform.localRotation = Quaternion.Euler(0f, 0f, 8f);
+
+        // Ojos grandes oscuros y expresivos
+        AñadirCaraBasica(cabeza.transform, matOjos, matOjos, 0.47f, 0.19f, 0.04f);
+
+        AñadirExtremidadesEstandar(raiz, comp.torsoRb, matTunicaBeige, phys);
     }
 
     // =========================================================================

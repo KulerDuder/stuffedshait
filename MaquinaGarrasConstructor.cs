@@ -300,7 +300,6 @@ public static class MaquinaGarrasConstructor
         pieza4.transform.SetParent(padre);
         pieza4.transform.localPosition = Vector3.zero;
 
-        // Puente rebajado a Y=2.42f para dejar holgura amplia bajo el techo (Y=2.75f) y evitar enganches
         GameObject carroObj = new GameObject("Carro_Puente_Garra");
         carroObj.transform.SetParent(pieza4.transform);
         carroObj.transform.localPosition = new Vector3(0.42f, 2.42f, 0f);
@@ -326,7 +325,7 @@ public static class MaquinaGarrasConstructor
         }
 
         refs.rbCabezalGarra = cabezalObj.AddComponent<Rigidbody>();
-        refs.rbCabezalGarra.mass = 1.8f;
+        refs.rbCabezalGarra.mass = 2.4f;
         refs.rbCabezalGarra.linearDamping = 2.0f;
         refs.rbCabezalGarra.angularDamping = 4.0f;
         refs.rbCabezalGarra.interpolation = RigidbodyInterpolation.Interpolate;
@@ -349,12 +348,15 @@ public static class MaquinaGarrasConstructor
         refs.cableJoint.highAngularXLimit = angLim;
         refs.cableJoint.angularZLimit = angLim;
 
-        PhysicsMaterial physGarra = new PhysicsMaterial("MetalGarra_Phys")
+        PhysicsMaterial physGarra = new PhysicsMaterial("GomaGarra_Phys")
         {
-            dynamicFriction = 0.58f,
-            staticFriction = 0.68f,
-            bounciness = 0.0f
+            dynamicFriction = 1.0f,
+            staticFriction = 1.0f,
+            bounciness = 0.0f,
+            frictionCombine = PhysicsMaterialCombine.Maximum
         };
+
+        List<Collider> collidersTodosDedos = new List<Collider>();
 
         for (int i = 0; i < 3; i++)
         {
@@ -366,15 +368,18 @@ public static class MaquinaGarrasConstructor
             dedoObj.transform.position = cabezalObj.transform.position + cabezalObj.transform.TransformDirection(dirRadial * 0.09f - Vector3.up * 0.04f);
             dedoObj.transform.rotation = cabezalObj.transform.rotation * Quaternion.Euler(0f, -i * 120f, 0f);
 
-            GameObject falangeSup = MaquinaGarrasConfig.CrearBloque("Falange_Sup", new Vector3(0.065f, -0.10f, 0f), new Vector3(0.028f, 0.20f, 0.038f), matGarra, dedoObj.transform);
+            GameObject falangeSup = MaquinaGarrasConfig.CrearBloque("Falange_Sup", new Vector3(0.065f, -0.10f, 0f), new Vector3(0.028f, 0.20f, 0.044f), matGarra, dedoObj.transform);
             falangeSup.transform.localRotation = Quaternion.Euler(0f, 0f, 24f);
             Collider colSup = falangeSup.GetComponent<Collider>();
             colSup.material = physGarra;
 
-            GameObject falangeInf = MaquinaGarrasConfig.CrearBloque("Falange_Inf", new Vector3(0.045f, -0.25f, 0f), new Vector3(0.028f, 0.18f, 0.038f), matGarra, dedoObj.transform);
-            falangeInf.transform.localRotation = Quaternion.Euler(0f, 0f, -26f);
+            GameObject falangeInf = MaquinaGarrasConfig.CrearBloque("Falange_Inf", new Vector3(0.038f, -0.25f, 0f), new Vector3(0.028f, 0.19f, 0.046f), matGarra, dedoObj.transform);
+            falangeInf.transform.localRotation = Quaternion.Euler(0f, 0f, -30f);
             Collider colInf = falangeInf.GetComponent<Collider>();
             colInf.material = physGarra;
+
+            collidersTodosDedos.Add(colSup);
+            collidersTodosDedos.Add(colInf);
 
             if (colTecho != null)
             {
@@ -383,9 +388,9 @@ public static class MaquinaGarrasConstructor
             }
 
             Rigidbody rbDedo = dedoObj.AddComponent<Rigidbody>();
-            rbDedo.mass = 0.28f;
-            rbDedo.linearDamping = 1.5f;
-            rbDedo.angularDamping = 3.0f;
+            rbDedo.mass = 0.32f;
+            rbDedo.linearDamping = 1.0f;
+            rbDedo.angularDamping = 1.5f;
             rbDedo.interpolation = RigidbodyInterpolation.Interpolate;
 
             HingeJoint hinge = dedoObj.AddComponent<HingeJoint>();
@@ -393,8 +398,17 @@ public static class MaquinaGarrasConstructor
             hinge.anchor = Vector3.zero;
             hinge.axis = Vector3.forward;
             hinge.useLimits = true;
-            hinge.limits = new JointLimits { min = -32f, max = 36f };
+            hinge.limits = new JointLimits { min = -28f, max = 36f };
             refs.dedosJoints.Add(hinge);
+        }
+
+        // Evita que los 3 dedos se traben entre si al cerrarse
+        for (int a = 0; a < collidersTodosDedos.Count; a++)
+        {
+            for (int b = a + 1; b < collidersTodosDedos.Count; b++)
+            {
+                Physics.IgnoreCollision(collidersTodosDedos[a], collidersTodosDedos[b], true);
+            }
         }
 
         GameObject txtObj = new GameObject("Texto_Marquesina_Garra");

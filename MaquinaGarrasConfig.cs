@@ -104,7 +104,48 @@ public static class MaquinaGarrasConfig
 
         new DefinicionPeluche("abeja_gordita", "Abeja Gordita (Chubby Bee)", "Kawaii y personajes",
             "Diseño redondo con alas pequeñas, rayas suaves y tacto muy mullido.",
-            new Color(0.98f, 0.82f, 0.18f), new Color(0.08f, 0.07f, 0.06f), "Abeja")
+            new Color(0.98f, 0.82f, 0.18f), new Color(0.08f, 0.07f, 0.06f), "Abeja"),
+
+        // 10 nuevos de cultura pop, anime y videojuegos
+        new DefinicionPeluche("totoro", "Totoro (Mi Vecino Totoro)", "Cultura pop y anime",
+            "Espíritu del bosque gris, gordito y muy esponjoso, ideal para abrazar.",
+            new Color(0.52f, 0.54f, 0.58f), new Color(0.08f, 0.08f, 0.09f), "Totoro"),
+
+        new DefinicionPeluche("pikachu", "Pikachu (Pokémon)", "Cultura pop y anime",
+            "El clásico ratón eléctrico amarillo con mejillas rojas y expresión alegre.",
+            new Color(0.98f, 0.84f, 0.14f), new Color(0.07f, 0.07f, 0.08f), "Pikachu"),
+
+        new DefinicionPeluche("hello_kitty", "Hello Kitty (Sanrio)", "Cultura pop y anime",
+            "La icónica gatita blanca con su famoso lazo rojo y estilo minimalista.",
+            new Color(0.98f, 0.98f, 0.99f), new Color(0.08f, 0.08f, 0.09f), "HelloKitty"),
+
+        new DefinicionPeluche("pochita", "Pochita (Chainsaw Man)", "Cultura pop y anime",
+            "Pequeño demonio motosierra con forma de perrito naranja y asa en el lomo.",
+            new Color(0.96f, 0.46f, 0.14f), new Color(0.08f, 0.07f, 0.07f), "Pochita"),
+
+        new DefinicionPeluche("chopper", "Chopper (One Piece)", "Cultura pop y anime",
+            "Reno médico de nariz azul y gorro rosa con proporciones diminutas y tiernas.",
+            new Color(0.68f, 0.48f, 0.30f), new Color(0.08f, 0.07f, 0.07f), "Chopper"),
+
+        new DefinicionPeluche("kirby", "Kirby (Nintendo)", "Cultura pop y anime",
+            "Esfera rosada, redonda y suave con zapatitos rojos que parece un malvavisco.",
+            new Color(0.98f, 0.64f, 0.78f), new Color(0.10f, 0.18f, 0.45f), "Kirby"),
+
+        new DefinicionPeluche("stitch", "Stitch (Disney)", "Cultura pop y anime",
+            "Extraterrestre azul de orejas grandes y mirada traviesa pero adorable.",
+            new Color(0.24f, 0.48f, 0.86f), new Color(0.06f, 0.06f, 0.08f), "Stitch"),
+
+        new DefinicionPeluche("snoopy", "Snoopy (Peanuts)", "Cultura pop y anime",
+            "El clásico perrito blanco de orejas negras con un diseño suave y atemporal.",
+            new Color(0.97f, 0.97f, 0.98f), new Color(0.07f, 0.07f, 0.08f), "Snoopy"),
+
+        new DefinicionPeluche("bmo", "BMO (Hora de Aventuras)", "Cultura pop y anime",
+            "Pequeña consola de videojuegos retro de color turquesa con carita feliz.",
+            new Color(0.32f, 0.78f, 0.72f), new Color(0.06f, 0.14f, 0.12f), "BMO"),
+
+        new DefinicionPeluche("grogu", "Grogu / Baby Yoda (Star Wars)", "Cultura pop y anime",
+            "Criatura verde de ojos grandes, orejas puntiagudas y túnica beige.",
+            new Color(0.56f, 0.74f, 0.44f), new Color(0.06f, 0.06f, 0.07f), "Grogu")
     };
 
     public static GameObject CrearBloque(string nombre, Vector3 posLocal, Vector3 escala, Material mat, Transform padre)

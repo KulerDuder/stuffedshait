@@ -15,6 +15,10 @@ public static class TragaperrasPremios
         AudioSource audioSource,
         AudioClip sonidoRecogerTicket)
     {
+        Vector3 origenChispas = puntoSalidaTickets != null ? puntoSalidaTickets.position : fallbackOrigen.position;
+        Vector3 frenteChispas = puntoSalidaTickets != null ? puntoSalidaTickets.forward : Vector3.back;
+        GenerarRafagaChispas(runner, origenChispas, frenteChispas, 16);
+
         int rachaSonido = 0;
         for (int i = 0; i < cantidad; i++)
         {
@@ -22,8 +26,58 @@ public static class TragaperrasPremios
             runner.StartCoroutine(AnimarTicketIndividual(
                 i, idxActual, texturaTicket, puntoSalidaTickets, fallbackOrigen,
                 jugadorTransform, audioSource, sonidoRecogerTicket));
-            yield return new WaitForSeconds(0.11f);
+            yield return new WaitForSeconds(0.10f);
         }
+    }
+
+    public static void GenerarRafagaChispas(MonoBehaviour runner, Vector3 origen, Vector3 direccionFrente, int cantidad)
+    {
+        if (runner == null) return;
+        for (int i = 0; i < cantidad; i++)
+        {
+            runner.StartCoroutine(AnimarChispaIndividual(origen, direccionFrente));
+        }
+    }
+
+    static IEnumerator AnimarChispaIndividual(Vector3 origen, Vector3 direccionFrente)
+    {
+        GameObject chispa = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        chispa.name = "Chispa_Premio";
+        Object.Destroy(chispa.GetComponent<Collider>());
+
+        float tam = Random.Range(0.014f, 0.028f);
+        chispa.transform.localScale = Vector3.one * tam;
+        chispa.transform.position = origen + Random.insideUnitSphere * 0.05f;
+
+        Material mat = TragaperrasConfig.CrearMaterialHDRP(new Color(1f, 0.88f, 0.25f), 0.9f, 0.1f);
+        mat.EnableKeyword("_EMISSIVE_COLOR_MAP");
+        mat.SetColor("_EmissiveColor", new Color(1.0f, 0.78f, 0.18f) * 9.5f);
+        mat.globalIlluminationFlags = MaterialGlobalIlluminationFlags.RealtimeEmissive;
+        HDMaterial.ValidateMaterial(mat);
+        chispa.GetComponent<MeshRenderer>().material = mat;
+
+        Vector3 vel = (direccionFrente * Random.Range(0.6f, 1.8f))
+                    + (Vector3.up * Random.Range(0.8f, 2.2f))
+                    + (Random.insideUnitSphere * 1.1f);
+        Vector3 rotVel = Random.insideUnitSphere * 540f;
+
+        float duracion = Random.Range(0.32f, 0.55f);
+        float t = 0f;
+        Vector3 escalaIni = chispa.transform.localScale;
+
+        while (t < duracion)
+        {
+            t += Time.deltaTime;
+            float p = Mathf.Clamp01(t / duracion);
+
+            vel.y -= 6.5f * Time.deltaTime;
+            chispa.transform.position += vel * Time.deltaTime;
+            chispa.transform.Rotate(rotVel * Time.deltaTime);
+            chispa.transform.localScale = escalaIni * (1f - p);
+            yield return null;
+        }
+
+        Object.Destroy(chispa);
     }
 
     static IEnumerator AnimarTicketIndividual(
@@ -49,7 +103,7 @@ public static class TragaperrasPremios
             matTicket.SetTexture("_MainTex", texturaTicket);
             matTicket.EnableKeyword("_EMISSIVE_COLOR_MAP");
             matTicket.SetTexture("_EmissiveColorMap", texturaTicket);
-            matTicket.SetColor("_EmissiveColor", new Color(1.0f, 0.78f, 0.2f) * 1.4f);
+            matTicket.SetColor("_EmissiveColor", new Color(1.0f, 0.78f, 0.2f) * 1.6f);
             matTicket.globalIlluminationFlags = MaterialGlobalIlluminationFlags.RealtimeEmissive;
             HDMaterial.ValidateMaterial(matTicket);
         }

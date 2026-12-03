@@ -17,13 +17,14 @@ public class MaquinaGarras : MonoBehaviour
 
     [Header("Fisicas de la Garra")]
     public float velocidadCarro = 1.40f;
-    public float fuerzaCierreDedos = 44f;
+    public float fuerzaCierreDedos = 85f;
 
     private MaquinaGarrasConstructor.ReferenciasCabina cabina;
     private Transform jugadorTransform;
     private JugadorFPSProcedural scriptJugador;
     private AudioClip sonidoMunecoConseguido;
 
+    private SpringJoint agarreAsistidoJoint;
     private bool jugadorControlando = false;
     private bool secuenciaAutoEnCurso = false;
     private float largoCableObjetivo = 0.25f;
@@ -46,7 +47,7 @@ public class MaquinaGarras : MonoBehaviour
     void Start()
     {
         sonidoMunecoConseguido = MaquinaGarrasAudio.GenerarSonidoCapturaMuneco();
-        cabina = MaquinaGarrasConstructor.ConstruirMaquinaModular(this.transform, costeTickets, largoCableObjetivo);
+        cabina = MaquinaGarrasConstructor.ConstruirMaquinaModular(this.transform, costeTickets, largoCableInicial: largoCableObjetivo);
 
         SensorDesnivelPremio sensor = cabina.raizMaquina.GetComponentInChildren<SensorDesnivelPremio>();
         if (sensor != null) sensor.maquinaPadre = this;
@@ -144,19 +145,22 @@ public class MaquinaGarras : MonoBehaviour
     IEnumerator SecuenciaCompletaGarra()
     {
         secuenciaAutoEnCurso = true;
+        SoltarAgarreAsistido();
         if (cabina.textoDisplay != null) cabina.textoDisplay.text = "BAJANDO GARRA...";
 
-        ConfigurarDedos(abrir: true, fuerza: 28f);
+        ConfigurarDedos(abrir: true, fuerza: 120f);
         yield return new WaitForSeconds(0.35f);
 
         float xDivision = -(MaquinaGarrasConfig.ANCHO_AREA_MUNECOS + MaquinaGarrasConfig.ANCHO_AREA_DESNIVEL) * 0.5f + MaquinaGarrasConfig.ANCHO_AREA_DESNIVEL;
-        float profundidadBajada = cabina.carroSuperior.localPosition.x >= (xDivision - 0.12f) ? 0.94f : 1.33f;
+        float profundidadBajada = cabina.carroSuperior.localPosition.x >= (xDivision - 0.12f) ? 0.96f : 1.33f;
         yield return StartCoroutine(MoverLongitudCable(profundidadBajada, 0.78f));
-        yield return new WaitForSeconds(0.25f);
+        yield return new WaitForSeconds(0.22f);
 
         if (cabina.textoDisplay != null) cabina.textoDisplay.text = "AGARRANDO...";
         ConfigurarDedos(abrir: false, fuerza: fuerzaCierreDedos);
         yield return new WaitForSeconds(0.55f);
+
+        IntentarActivarAgarreAsistido();
 
         if (cabina.textoDisplay != null) cabina.textoDisplay.text = "SUBIENDO...";
         yield return StartCoroutine(MoverLongitudCable(0.22f, 0.68f));
@@ -172,13 +176,14 @@ public class MaquinaGarras : MonoBehaviour
             yield return null;
         }
 
-        yield return new WaitForSeconds(0.3f);
+        yield return new WaitForSeconds(0.25f);
 
         if (cabina.textoDisplay != null) cabina.textoDisplay.text = "SOLTANDO...";
-        ConfigurarDedos(abrir: true, fuerza: 32f);
+        SoltarAgarreAsistido();
+        ConfigurarDedos(abrir: true, fuerza: 120f);
         yield return new WaitForSeconds(0.95f);
 
-        ConfigurarDedos(abrir: false, fuerza: 12f);
+        ConfigurarDedos(abrir: false, fuerza: 15f);
         Vector3 centroCarro = new Vector3(0.42f, cabina.carroSuperior.localPosition.y, 0f);
         float tiempoRetorno = 0f;
         while (Vector3.Distance(cabina.carroSuperior.localPosition, centroCarro) > 0.02f && tiempoRetorno < 4.5f)
@@ -190,6 +195,53 @@ public class MaquinaGarras : MonoBehaviour
 
         secuenciaAutoEnCurso = false;
         ActivarModoControl(false);
+    }
+
+    void IntentarActivarAgarreAsistido()
+    {
+        if (cabina.rbCabezalGarra == null) return;
+
+        Vector3 centroPinza = cabina.rbCabezalGarra.transform.position - cabina.rbCabezalGarra.transform.up * 0.24f;
+        Collider[] cercanos = Physics.OverlapSphere(centroPinza, 0.23f);
+
+        MunecoRagdollSack mejorMuneco = null;
+        float menorDist = float.MaxValue;
+
+        foreach (Collider col in cercanos)
+        {
+            MunecoRagdollSack muneco = col.GetComponentInParent<MunecoRagdollSack>();
+            if (muneco == null || muneco.Capturado || muneco.TorsoRb == null) continue;
+
+            float d = Vector3.Distance(centroPinza, muneco.TorsoRb.worldCenterOfMass);
+            if (d < menorDist)
+            {
+                menorDist = d;
+                mejorMuneco = muneco;
+            }
+        }
+
+        if (mejorMuneco != null)
+        {
+            agarreAsistidoJoint = cabina.rbCabezalGarra.gameObject.AddComponent<SpringJoint>();
+            agarreAsistidoJoint.connectedBody = mejorMuneco.TorsoRb;
+            agarreAsistidoJoint.autoConfigureConnectedAnchor = false;
+            agarreAsistidoJoint.anchor = new Vector3(0f, -0.22f, 0f);
+            agarreAsistidoJoint.connectedAnchor = Vector3.zero;
+            agarreAsistidoJoint.spring = 650f;
+            agarreAsistidoJoint.damper = 35f;
+            agarreAsistidoJoint.minDistance = 0f;
+            agarreAsistidoJoint.maxDistance = 0.03f;
+            agarreAsistidoJoint.breakForce = 85f;
+        }
+    }
+
+    void SoltarAgarreAsistido()
+    {
+        if (agarreAsistidoJoint != null)
+        {
+            Destroy(agarreAsistidoJoint);
+            agarreAsistidoJoint = null;
+        }
     }
 
     IEnumerator MoverLongitudCable(float objetivo, float velocidad)
@@ -213,15 +265,19 @@ public class MaquinaGarras : MonoBehaviour
 
     void ConfigurarDedos(bool abrir, float fuerza)
     {
+        if (cabina.rbCabezalGarra != null) cabina.rbCabezalGarra.WakeUp();
+
         foreach (HingeJoint dedo in cabina.dedosJoints)
         {
             if (dedo == null) continue;
             JointMotor motor = dedo.motor;
             motor.force = fuerza;
-            motor.targetVelocity = abrir ? 165f : -195f;
+            motor.targetVelocity = abrir ? 240f : -210f;
             dedo.motor = motor;
             dedo.useMotor = true;
-            dedo.GetComponent<Rigidbody>().WakeUp();
+
+            Rigidbody rbDedo = dedo.GetComponent<Rigidbody>();
+            if (rbDedo != null) rbDedo.WakeUp();
         }
     }
 

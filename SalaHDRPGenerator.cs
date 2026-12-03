@@ -59,7 +59,6 @@ public class SalaHDRPGenerator : MonoBehaviour
             matMarmolBase, largo, alto, tamanoModuloMarmol);
 
         Material matTecho = SalaHDRPConfig.CrearMaterialHDRP(new Color(0.28f, 0.28f, 0.31f), 0.1f, 0.0f);
-        Material matColumna = SalaHDRPConfig.CrearMaterialHDRP(new Color(0.15f, 0.15f, 0.18f), 0.4f, 0.6f);
 
         // Suelo y Techo
         SalaHDRPConfig.CrearBloque("Suelo", new Vector3(0f, -grosorPared * 0.5f, 0f),
@@ -87,15 +86,10 @@ public class SalaHDRPGenerator : MonoBehaviour
             new Vector3(grosorPared, alto, largo),
             matParedEsteOeste, contenedorSala.transform);
 
-        // Columnas en las 4 esquinas
-        float posX = (ancho * 0.5f) - 0.35f;
-        float posZ = (largo * 0.5f) - 0.35f;
-        Vector3 tamColumna = new Vector3(0.7f, alto, 0.7f);
-
-        SalaHDRPConfig.CrearBloque("Columna_NE", new Vector3(posX, alto * 0.5f, posZ), tamColumna, matColumna, contenedorSala.transform);
-        SalaHDRPConfig.CrearBloque("Columna_NO", new Vector3(-posX, alto * 0.5f, posZ), tamColumna, matColumna, contenedorSala.transform);
-        SalaHDRPConfig.CrearBloque("Columna_SE", new Vector3(posX, alto * 0.5f, -posZ), tamColumna, matColumna, contenedorSala.transform);
-        SalaHDRPConfig.CrearBloque("Columna_SO", new Vector3(-posX, alto * 0.5f, -posZ), tamColumna, matColumna, contenedorSala.transform);
+        // Columnas redondas clasicas de marmol tallado en las 4 esquinas
+        SalaHDRPColumnas.GenerarColumnasClasicasMarmol(
+            contenedorSala.transform, ancho, largo, alto,
+            matMarmolBase, tamanoModuloMarmol);
 
         // Caracteres chinos de voxeles neon
         SalaHDRPNeonVoxel.GenerarCartelesNeonChinosVoxel(

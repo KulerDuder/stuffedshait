@@ -21,13 +21,18 @@ public class Tragaperras : MonoBehaviour
     [Range(1f, 16f)] public float intensidadEmisionSimbolos = 5.5f;
 
     private TragaperrasTexturas.BancoTexturas texturas;
+    private TragaperrasAudio.BancoSonidos sonidos;
     private TragaperrasConstructor.ReferenciasMaquina maquina;
     private TragaperrasConfig.TipoSimbolo[,] estadoGrid = new TragaperrasConfig.TipoSimbolo[3, 3];
 
+    private Vector3[,] escalasBaseCeldas = new Vector3[3, 3];
+    private float[,] pulsoEscalaCeldas = new float[3, 3];
+    private bool[,] celdaGanadora = new bool[3, 3];
+
     private Transform jugadorTransform;
-    private AudioClip sonidoRecogerTicket;
     private bool girando = false;
     private float tiempoFlash = 0f;
+    private float intensidadShake = 0f;
 
     void Awake()
     {
@@ -37,11 +42,22 @@ public class Tragaperras : MonoBehaviour
     void Start()
     {
         texturas = TragaperrasTexturas.GenerarTodas();
-        sonidoRecogerTicket = TragaperrasAudio.GenerarSonidoSatisfactorioTicket();
+        sonidos = TragaperrasAudio.GenerarTodos();
 
         maquina = TragaperrasConstructor.ConstruirMaquina(
             this.transform, posicionEnSala, rotacionEuler,
             costeGiroActual, intensidadLuzMarquesina, intensidadEmisionSimbolos);
+
+        for (int f = 0; f < 3; f++)
+        {
+            for (int c = 0; c < 3; c++)
+            {
+                if (maquina.celdasGrid[f, c] != null)
+                {
+                    escalasBaseCeldas[f, c] = maquina.celdasGrid[f, c].transform.localScale;
+                }
+            }
+        }
 
         InicializarTableroAleatorio();
     }
@@ -88,6 +104,8 @@ public class Tragaperras : MonoBehaviour
     {
         if (Money.Instance != null && !Money.Instance.GastarDinero(costeGiroActual))
         {
+            ReproducirSFX(sonidos.sinFondos, 0.85f, 1.0f);
+            intensidadShake = 0.012f;
             if (maquina.textoEstadoPantalla != null)
             {
                 maquina.textoEstadoPantalla.text = "SIN FONDOS";
@@ -102,18 +120,24 @@ public class Tragaperras : MonoBehaviour
     IEnumerator RutinaGiro()
     {
         girando = true;
+        tiempoFlash = 0f;
+        LimpiarCeldasGanadoras();
+
+        ReproducirSFX(sonidos.palancaTiro, 0.90f, Random.Range(0.96f, 1.04f));
+        intensidadShake = 0.014f;
+
         if (maquina.textoEstadoPantalla != null)
         {
             maquina.textoEstadoPantalla.text = "GIRANDO...";
             maquina.textoEstadoPantalla.color = new Color(1f, 0.85f, 0.25f);
         }
 
-        float duracionPalanca = 0.20f;
+        float duracionPalanca = 0.18f;
         float t = 0f;
         while (t < duracionPalanca)
         {
             t += Time.deltaTime;
-            float angulo = Mathf.Lerp(0f, 55f, t / duracionPalanca);
+            float angulo = Mathf.Lerp(0f, 58f, t / duracionPalanca);
             if (maquina.pivotePalanca != null) maquina.pivotePalanca.localRotation = Quaternion.Euler(angulo, 0f, 0f);
             yield return null;
         }
@@ -130,7 +154,7 @@ public class Tragaperras : MonoBehaviour
             }
         }
 
-        float[] tiemposParada = new float[] { 0.80f, 1.25f, 1.70f };
+        float[] tiemposParada = new float[] { 0.78f, 1.25f, 1.75f };
         bool[] columnaDetenida = new bool[] { false, false, false };
         float cronometro = 0f;
         float timerCambio = 0f;
@@ -140,9 +164,12 @@ public class Tragaperras : MonoBehaviour
             cronometro += Time.deltaTime;
             timerCambio += Time.deltaTime;
 
-            if (timerCambio >= 0.06f)
+            if (timerCambio >= 0.055f)
             {
                 timerCambio = 0f;
+                float pitchTick = Mathf.Lerp(0.92f, 1.28f, cronometro / tiemposParada[2]);
+                ReproducirSFX(sonidos.tickRodillo, 0.45f, pitchTick);
+
                 for (int c = 0; c < 3; c++)
                 {
                     if (!columnaDetenida[c])
@@ -160,10 +187,17 @@ public class Tragaperras : MonoBehaviour
                 if (!columnaDetenida[c] && cronometro >= tiemposParada[c])
                 {
                     columnaDetenida[c] = true;
+
+                    // Golpe tactil y sonoro ascendente por columna
+                    float pitchParada = 0.92f + (c * 0.14f);
+                    ReproducirSFX(sonidos.paradaRodillo, 0.95f, pitchParada);
+                    intensidadShake = 0.016f + (c * 0.004f);
+
                     for (int f = 0; f < 3; f++)
                     {
                         estadoGrid[f, c] = resultadoFinal[f, c];
                         AplicarSimboloACelda(f, c, resultadoFinal[f, c]);
+                        pulsoEscalaCeldas[f, c] = 1.0f;
                     }
                 }
             }
@@ -177,12 +211,12 @@ public class Tragaperras : MonoBehaviour
 
     IEnumerator RetornarPalanca()
     {
-        float duracion = 0.32f;
+        float duracion = 0.30f;
         float t = 0f;
         while (t < duracion)
         {
             t += Time.deltaTime;
-            float angulo = Mathf.Lerp(55f, 0f, t / duracion);
+            float angulo = Mathf.Lerp(58f, 0f, t / duracion);
             if (maquina.pivotePalanca != null) maquina.pivotePalanca.localRotation = Quaternion.Euler(angulo, 0f, 0f);
             yield return null;
         }
@@ -192,59 +226,124 @@ public class Tragaperras : MonoBehaviour
     void EvaluarPremios()
     {
         int lineasGanadoras = 0;
+        LimpiarCeldasGanadoras();
 
+        // Filas horizontales
         for (int f = 0; f < 3; f++)
         {
             if (estadoGrid[f, 0] == estadoGrid[f, 1] && estadoGrid[f, 1] == estadoGrid[f, 2])
+            {
                 lineasGanadoras++;
+                celdaGanadora[f, 0] = true;
+                celdaGanadora[f, 1] = true;
+                celdaGanadora[f, 2] = true;
+            }
         }
 
+        // Diagonal principal
         if (estadoGrid[0, 0] == estadoGrid[1, 1] && estadoGrid[1, 1] == estadoGrid[2, 2])
+        {
             lineasGanadoras++;
+            celdaGanadora[0, 0] = true;
+            celdaGanadora[1, 1] = true;
+            celdaGanadora[2, 2] = true;
+        }
 
+        // Diagonal secundaria
         if (estadoGrid[0, 2] == estadoGrid[1, 1] && estadoGrid[1, 1] == estadoGrid[2, 0])
+        {
             lineasGanadoras++;
+            celdaGanadora[0, 2] = true;
+            celdaGanadora[1, 1] = true;
+            celdaGanadora[2, 0] = true;
+        }
 
         if (lineasGanadoras > 0)
         {
             int totalTicketsGanados = lineasGanadoras * ticketsPorLinea;
-            tiempoFlash = 2.0f;
+            tiempoFlash = 2.4f;
+            intensidadShake = 0.032f;
+
+            float pitchVictoria = 1.0f + (lineasGanadoras - 1) * 0.12f;
+            ReproducirSFX(sonidos.victoria, 0.95f, pitchVictoria);
+
+            // Chispas doradas en todas las celdas ganadoras
+            for (int f = 0; f < 3; f++)
+            {
+                for (int c = 0; c < 3; c++)
+                {
+                    if (celdaGanadora[f, c] && maquina.celdasGrid[f, c] != null)
+                    {
+                        pulsoEscalaCeldas[f, c] = 1.4f;
+                        TragaperrasPremios.GenerarRafagaChispas(
+                            this,
+                            maquina.celdasGrid[f, c].transform.position + maquina.raiz.forward * 0.04f,
+                            maquina.raiz.forward,
+                            10);
+                    }
+                }
+            }
+
             if (maquina.textoEstadoPantalla != null)
             {
                 maquina.textoEstadoPantalla.text = $"+{totalTicketsGanados} TICKETS!";
-                maquina.textoEstadoPantalla.color = new Color(1.0f, 0.82f, 0.2f);
+                maquina.textoEstadoPantalla.color = new Color(1.0f, 0.85f, 0.2f);
             }
 
             StartCoroutine(TragaperrasPremios.ExpulsarTicketsHaciaJugador(
                 this, totalTicketsGanados, texturas.ticket,
                 maquina.puntoSalidaTickets, this.transform, jugadorTransform,
-                maquina.audioSource, sonidoRecogerTicket));
+                maquina.audioSource, sonidos.recogerTicket));
         }
-        else if (maquina.textoEstadoPantalla != null)
+        else
         {
-            maquina.textoEstadoPantalla.text = $"PULSA [E] (${costeGiroActual})";
-            maquina.textoEstadoPantalla.color = new Color(0.9f, 0.9f, 0.85f);
+            ReproducirSFX(sonidos.derrota, 0.70f, Random.Range(0.95f, 1.05f));
+            if (maquina.textoEstadoPantalla != null)
+            {
+                maquina.textoEstadoPantalla.text = $"PULSA [E] (${costeGiroActual})";
+                maquina.textoEstadoPantalla.color = new Color(0.9f, 0.9f, 0.85f);
+            }
         }
     }
 
     void ActualizarEfectosVisuales()
     {
-        float factorBrilloSimbolos = intensidadEmisionSimbolos;
+        // Vibracion tactil amortiguada de la cabina
+        if (maquina.raiz != null)
+        {
+            if (intensidadShake > 0.0002f)
+            {
+                Vector3 offsetShake = new Vector3(
+                    Random.Range(-intensidadShake, intensidadShake),
+                    Random.Range(-intensidadShake * 0.5f, intensidadShake * 0.5f),
+                    Random.Range(-intensidadShake, intensidadShake)
+                );
+                maquina.raiz.position = posicionEnSala + offsetShake;
+                intensidadShake = Mathf.Lerp(intensidadShake, 0f, Time.deltaTime * 18f);
+            }
+            else
+            {
+                maquina.raiz.position = posicionEnSala;
+                intensidadShake = 0f;
+            }
+        }
 
-        if (tiempoFlash > 0f)
+        bool enCelebracion = tiempoFlash > 0f;
+        float pulsoCelebracion = 0f;
+
+        if (enCelebracion)
         {
             tiempoFlash -= Time.deltaTime;
-            float pulso = Mathf.Abs(Mathf.Sin(Time.time * 18f));
-            factorBrilloSimbolos = Mathf.Lerp(intensidadEmisionSimbolos, intensidadEmisionSimbolos * 1.9f, pulso);
+            pulsoCelebracion = Mathf.Abs(Mathf.Sin(Time.time * 20f));
 
             if (maquina.luzMarquesina != null)
             {
-                maquina.luzMarquesina.intensity = Mathf.Lerp(200f, intensidadLuzMarquesina * 2.5f, pulso);
-                maquina.luzMarquesina.color = Color.Lerp(Color.yellow, new Color(1f, 0.55f, 0.1f), pulso);
+                maquina.luzMarquesina.intensity = Mathf.Lerp(240f, intensidadLuzMarquesina * 2.8f, pulsoCelebracion);
+                maquina.luzMarquesina.color = Color.Lerp(Color.yellow, new Color(1f, 0.50f, 0.08f), pulsoCelebracion);
             }
             if (maquina.luzPantallaSimbolos != null)
             {
-                maquina.luzPantallaSimbolos.intensity = Mathf.Lerp(65f, 180f, pulso);
+                maquina.luzPantallaSimbolos.intensity = Mathf.Lerp(80f, 220f, pulsoCelebracion);
             }
         }
         else
@@ -261,16 +360,54 @@ public class Tragaperras : MonoBehaviour
         }
 
         if (maquina.celdasGrid == null) return;
+
         for (int f = 0; f < 3; f++)
         {
             for (int c = 0; c < 3; c++)
             {
-                if (maquina.celdasGrid[f, c] != null)
+                MeshRenderer mr = maquina.celdasGrid[f, c];
+                if (mr == null) continue;
+
+                // Rebote de escala al frenar o ganar
+                if (pulsoEscalaCeldas[f, c] > 0.001f)
                 {
-                    maquina.celdasGrid[f, c].material.SetColor("_EmissiveColor", Color.white * factorBrilloSimbolos);
+                    pulsoEscalaCeldas[f, c] = Mathf.MoveTowards(pulsoEscalaCeldas[f, c], 0f, Time.deltaTime * 4.5f);
                 }
+
+                float extraEscala = Mathf.Sin(Mathf.Clamp01(pulsoEscalaCeldas[f, c]) * Mathf.PI) * 0.16f;
+                if (enCelebracion && celdaGanadora[f, c])
+                {
+                    extraEscala += pulsoCelebracion * 0.10f;
+                }
+
+                mr.transform.localScale = escalasBaseCeldas[f, c] * (1f + extraEscala);
+
+                // Brillo diferencial: resalta simbolos ganadores y atenua los demas durante la celebracion
+                float brilloCelda = intensidadEmisionSimbolos;
+                if (enCelebracion)
+                {
+                    brilloCelda = celdaGanadora[f, c]
+                        ? Mathf.Lerp(intensidadEmisionSimbolos * 1.2f, intensidadEmisionSimbolos * 2.4f, pulsoCelebracion)
+                        : intensidadEmisionSimbolos * 0.35f;
+                }
+
+                mr.material.SetColor("_EmissiveColor", Color.white * brilloCelda);
             }
         }
+    }
+
+    void LimpiarCeldasGanadoras()
+    {
+        for (int f = 0; f < 3; f++)
+            for (int c = 0; c < 3; c++)
+                celdaGanadora[f, c] = false;
+    }
+
+    void ReproducirSFX(AudioClip clip, float volumen, float pitch)
+    {
+        if (maquina.audioSource == null || clip == null) return;
+        maquina.audioSource.pitch = pitch;
+        maquina.audioSource.PlayOneShot(clip, volumen);
     }
 
     void InicializarTableroAleatorio()

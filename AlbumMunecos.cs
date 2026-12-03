@@ -162,7 +162,6 @@ public class AlbumMunecos : MonoBehaviour
         float medioAlto = 0.466f;
         float radioCilindro = 0.028f;
 
-        // 4 barras cilindricas 3D
         CrearBarraCilindrica("Barra_Superior", new Vector3(0f, medioAlto, 0f), Quaternion.Euler(0f, 0f, 90f),
             new Vector3(radioCilindro * 2f, medioAncho, radioCilindro * 2f), new Vector2(1f, 14f));
 
@@ -175,7 +174,6 @@ public class AlbumMunecos : MonoBehaviour
         CrearBarraCilindrica("Barra_Derecha", new Vector3(medioAncho, 0f, 0f), Quaternion.identity,
             new Vector3(radioCilindro * 2f, medioAlto, radioCilindro * 2f), new Vector2(1f, 8.5f));
 
-        // 4 esferas 3D en las esquinas
         Vector3[] esquinas = new Vector3[]
         {
             new Vector3(-medioAncho,  medioAlto, 0f),
@@ -199,7 +197,6 @@ public class AlbumMunecos : MonoBehaviour
             mr.receiveShadows = false;
         }
 
-        // Luz puntual dedicada frente al baston 3D para brillos especulares jugosos
         GameObject luzObj = new GameObject("Luz_Brillo_Candy_3D");
         luzObj.transform.SetParent(marco3DCandyObj.transform, false);
         luzObj.transform.localPosition = new Vector3(0f, 0.15f, -0.45f);
@@ -265,7 +262,6 @@ public class AlbumMunecos : MonoBehaviour
         mat.SetFloat("_Smoothness", 0.95f);
         mat.SetFloat("_Metallic", 0.02f);
 
-        // Emision HDR calibrada para la exposicion fija (7.4) de la sala
         mat.EnableKeyword("_EMISSIVE_COLOR_MAP");
         mat.SetTexture("_EmissiveColorMap", textura);
         mat.SetColor("_EmissiveColor", Color.white * 3.2f);
@@ -294,7 +290,6 @@ public class AlbumMunecos : MonoBehaviour
         Font fuente = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
         if (fuente == null) fuente = Font.CreateDynamicFontFromOSFont("Arial", 24);
 
-        // Indicador compacto en esquina superior derecha
         GameObject hudObj = new GameObject("HUD_Contador_Album");
         hudObj.transform.SetParent(canvasObj.transform, false);
         RectTransform rtHud = hudObj.AddComponent<RectTransform>();
@@ -323,7 +318,6 @@ public class AlbumMunecos : MonoBehaviour
         textoContadorHUD.color = new Color(1f, 0.90f, 0.45f);
         textoContadorHUD.text = "[TAB] ÁLBUM: 0 / 0";
 
-        // Panel modal del album con velo suave luminoso (sin oscurecer la pantalla)
         panelAlbum = new GameObject("Panel_Modal_Album");
         panelAlbum.transform.SetParent(canvasObj.transform, false);
         RectTransform rtModal = panelAlbum.AddComponent<RectTransform>();
@@ -335,7 +329,6 @@ public class AlbumMunecos : MonoBehaviour
         Image velo = panelAlbum.AddComponent<Image>();
         velo.color = new Color(0.22f, 0.16f, 0.28f, 0.42f);
 
-        // Ventana interior luminosa estilo crema pastel nacarado
         GameObject ventana = new GameObject("Ventana_Album");
         ventana.transform.SetParent(panelAlbum.transform, false);
         RectTransform rtVentana = ventana.AddComponent<RectTransform>();
@@ -347,7 +340,6 @@ public class AlbumMunecos : MonoBehaviour
         Image imgVentana = ventana.AddComponent<Image>();
         imgVentana.color = new Color(0.98f, 0.95f, 0.99f, 0.96f);
 
-        // Cabecera en tono rosa pastel suave
         GameObject cabecera = new GameObject("Cabecera");
         cabecera.transform.SetParent(ventana.transform, false);
         RectTransform rtCab = cabecera.AddComponent<RectTransform>();
@@ -355,7 +347,7 @@ public class AlbumMunecos : MonoBehaviour
         rtCab.anchorMax = new Vector2(1f, 1f);
         rtCab.pivot = new Vector2(0.5f, 1f);
         rtCab.anchoredPosition = Vector2.zero;
-        rtCab.sizeDelta = new Vector2(0f, 76f);
+        rtCab.sizeDelta = new Vector2(0f, 70f);
 
         Image bgCabecera = cabecera.AddComponent<Image>();
         bgCabecera.color = new Color(1.00f, 0.88f, 0.94f, 1f);
@@ -370,7 +362,7 @@ public class AlbumMunecos : MonoBehaviour
 
         Text txtTitulo = tituloObj.AddComponent<Text>();
         txtTitulo.font = fuente;
-        txtTitulo.fontSize = 30;
+        txtTitulo.fontSize = 28;
         txtTitulo.fontStyle = FontStyle.Bold;
         txtTitulo.alignment = TextAnchor.MiddleLeft;
         txtTitulo.color = new Color(0.42f, 0.16f, 0.36f);
@@ -386,26 +378,26 @@ public class AlbumMunecos : MonoBehaviour
 
         textoContadorAlbum = contAlbumObj.AddComponent<Text>();
         textoContadorAlbum.font = fuente;
-        textoContadorAlbum.fontSize = 21;
+        textoContadorAlbum.fontSize = 20;
         textoContadorAlbum.fontStyle = FontStyle.Bold;
         textoContadorAlbum.alignment = TextAnchor.MiddleRight;
         textoContadorAlbum.color = new Color(0.18f, 0.48f, 0.36f);
         textoContadorAlbum.text = "DESBLOQUEADOS: 0 / 0   [TAB / ESC]";
 
-        // Contenedor Grid (5 columnas x 3 filas)
+        // Contenedor Grid (6 columnas x 4 filas = hasta 24 peluches)
         GameObject gridObj = new GameObject("Grid_Peluches");
         gridObj.transform.SetParent(ventana.transform, false);
         RectTransform rtGrid = gridObj.AddComponent<RectTransform>();
         rtGrid.anchorMin = new Vector2(0f, 0f);
         rtGrid.anchorMax = new Vector2(1f, 1f);
-        rtGrid.offsetMin = new Vector2(26f, 22f);
-        rtGrid.offsetMax = new Vector2(-26f, -86f);
+        rtGrid.offsetMin = new Vector2(22f, 18f);
+        rtGrid.offsetMax = new Vector2(-22f, -78f);
 
         GridLayoutGroup grid = gridObj.AddComponent<GridLayoutGroup>();
-        grid.cellSize = new Vector2(272f, 244f);
-        grid.spacing = new Vector2(16f, 14f);
+        grid.cellSize = new Vector2(230f, 188f);
+        grid.spacing = new Vector2(12f, 10f);
         grid.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
-        grid.constraintCount = 5;
+        grid.constraintCount = 6;
         grid.childAlignment = TextAnchor.UpperCenter;
 
         contenedorGrid = gridObj.transform;
@@ -434,28 +426,27 @@ public class AlbumMunecos : MonoBehaviour
         }
 
         Font fuente = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-        if (fuente == null) fuente = Font.CreateDynamicFontFromOSFont("Arial", 18);
+        if (fuente == null) fuente = Font.CreateDynamicFontFromOSFont("Arial", 16);
 
         foreach (EntradaCatalogo item in catalogo)
         {
             GameObject tarjeta = new GameObject($"Tarjeta_{item.id}");
             tarjeta.transform.SetParent(contenedorGrid, false);
 
-            // Tarjetas claras y luminosas: blanco crema brillante si esta desbloqueado, lavanda suave si esta bloqueado
             Image bg = tarjeta.AddComponent<Image>();
             bg.color = item.desbloqueado
                 ? new Color(1.00f, 0.98f, 0.92f, 1f)
                 : new Color(0.92f, 0.88f, 0.96f, 1f);
 
-            // Retrato
+            // Retrato compacto
             GameObject retratoObj = new GameObject("Retrato");
             retratoObj.transform.SetParent(tarjeta.transform, false);
             RectTransform rtRet = retratoObj.AddComponent<RectTransform>();
             rtRet.anchorMin = new Vector2(0.5f, 1f);
             rtRet.anchorMax = new Vector2(0.5f, 1f);
             rtRet.pivot = new Vector2(0.5f, 1f);
-            rtRet.anchoredPosition = new Vector2(0f, -10f);
-            rtRet.sizeDelta = new Vector2(104f, 104f);
+            rtRet.anchoredPosition = new Vector2(0f, -8f);
+            rtRet.sizeDelta = new Vector2(76f, 76f);
 
             RawImage raw = retratoObj.AddComponent<RawImage>();
             raw.texture = item.iconoRetrato;
@@ -468,12 +459,12 @@ public class AlbumMunecos : MonoBehaviour
             rtNom.anchorMin = new Vector2(0f, 1f);
             rtNom.anchorMax = new Vector2(1f, 1f);
             rtNom.pivot = new Vector2(0.5f, 1f);
-            rtNom.anchoredPosition = new Vector2(0f, -118f);
-            rtNom.sizeDelta = new Vector2(-16f, 30f);
+            rtNom.anchoredPosition = new Vector2(0f, -88f);
+            rtNom.sizeDelta = new Vector2(-12f, 24f);
 
             Text txtNom = nomObj.AddComponent<Text>();
             txtNom.font = fuente;
-            txtNom.fontSize = 17;
+            txtNom.fontSize = 14;
             txtNom.fontStyle = FontStyle.Bold;
             txtNom.alignment = TextAnchor.MiddleCenter;
             txtNom.color = item.desbloqueado ? new Color(0.76f, 0.24f, 0.44f) : new Color(0.52f, 0.46f, 0.60f);
@@ -485,12 +476,12 @@ public class AlbumMunecos : MonoBehaviour
             RectTransform rtDesc = descObj.AddComponent<RectTransform>();
             rtDesc.anchorMin = new Vector2(0f, 0f);
             rtDesc.anchorMax = new Vector2(1f, 1f);
-            rtDesc.offsetMin = new Vector2(10f, 8f);
-            rtDesc.offsetMax = new Vector2(-10f, -150f);
+            rtDesc.offsetMin = new Vector2(8f, 6f);
+            rtDesc.offsetMax = new Vector2(-8f, -114f);
 
             Text txtDesc = descObj.AddComponent<Text>();
             txtDesc.font = fuente;
-            txtDesc.fontSize = 13;
+            txtDesc.fontSize = 11;
             txtDesc.alignment = TextAnchor.UpperCenter;
             txtDesc.color = item.desbloqueado ? new Color(0.24f, 0.20f, 0.28f) : new Color(0.55f, 0.50f, 0.62f);
             txtDesc.text = item.desbloqueado
@@ -508,12 +499,12 @@ public class AlbumMunecos : MonoBehaviour
 
         Color[] pastelBrillante = new Color[]
         {
-            new Color(1.00f, 0.56f, 0.74f), // Rosa fresa pastel luminoso
-            new Color(1.00f, 0.76f, 0.52f), // Melocoton dulce brillante
-            new Color(1.00f, 0.95f, 0.54f), // Amarillo limon pastel
-            new Color(0.54f, 0.98f, 0.78f), // Verde menta glace
-            new Color(0.56f, 0.86f, 1.00f), // Azul cielo algodon
-            new Color(0.82f, 0.64f, 1.00f)  // Lavanda brillante
+            new Color(1.00f, 0.56f, 0.74f),
+            new Color(1.00f, 0.76f, 0.52f),
+            new Color(1.00f, 0.95f, 0.54f),
+            new Color(0.54f, 0.98f, 0.78f),
+            new Color(0.56f, 0.86f, 1.00f),
+            new Color(0.82f, 0.64f, 1.00f)
         };
 
         Color blancoGlaseado = new Color(1.00f, 0.99f, 1.00f, 1f);
@@ -554,7 +545,6 @@ public class AlbumMunecos : MonoBehaviour
     {
         int res = 128;
         Texture2D tex = new Texture2D(res, res, TextureFormat.RGBA32, false);
-        // Fondo pastel claro para los retratos
         Color fondo = new Color(0.96f, 0.92f, 0.98f, 1f);
 
         for (int y = 0; y < res; y++)
@@ -580,12 +570,35 @@ public class AlbumMunecos : MonoBehaviour
                     if (ny > 0.42f && ny < 0.72f && Mathf.Abs(nx) < 0.30f)
                         c = new Color(0.95f, 0.76f, 0.16f);
                 }
-                else if (id == "sack_conejo" || id == "cinnamoroll")
+                else if (id == "sack_conejo" || id == "cinnamoroll" || id == "pikachu" || id == "totoro")
                 {
                     float orejaI = Vector2.Distance(new Vector2(nx * 1.6f, ny * 0.7f), new Vector2(-0.38f, 0.42f));
                     float orejaD = Vector2.Distance(new Vector2(nx * 1.6f, ny * 0.7f), new Vector2(0.38f, 0.42f));
                     if (orejaI < 0.24f || orejaD < 0.24f)
-                        c = id == "cinnamoroll" ? colorTela : new Color(0.94f, 0.92f, 0.88f);
+                        c = (id == "pikachu" && ny > 0.68f) ? new Color(0.08f, 0.08f, 0.09f)
+                          : (id == "sack_conejo" ? new Color(0.94f, 0.92f, 0.88f) : colorTela);
+                }
+                else if (id == "stitch" || id == "grogu")
+                {
+                    float orejaLatI = Vector2.Distance(new Vector2(nx * 0.7f, ny * 1.6f), new Vector2(-0.46f, 0.06f));
+                    float orejaLatD = Vector2.Distance(new Vector2(nx * 0.7f, ny * 1.6f), new Vector2(0.46f, 0.06f));
+                    if (orejaLatI < 0.24f || orejaLatD < 0.24f)
+                        c = colorTela;
+                }
+                else if (id == "chopper")
+                {
+                    if (ny > 0.28f && ny < 0.74f && Mathf.Abs(nx) < 0.46f)
+                        c = new Color(0.95f, 0.42f, 0.62f);
+                }
+                else if (id == "hello_kitty")
+                {
+                    if (Vector2.Distance(new Vector2(nx, ny), new Vector2(0.28f, 0.36f)) < 0.16f)
+                        c = new Color(0.92f, 0.12f, 0.18f);
+                }
+                else if (id == "pochita")
+                {
+                    if (ny > 0.45f && ny < 0.78f && Mathf.Abs(nx) < 0.12f)
+                        c = new Color(0.75f, 0.78f, 0.82f);
                 }
                 else if (id == "peluche_ajolote")
                 {
@@ -607,7 +620,20 @@ public class AlbumMunecos : MonoBehaviour
                     c = colorOjos;
                 }
 
-                if (ny < -0.14f && ny > -0.22f && Mathf.Abs(nx) < 0.18f)
+                if (id == "pikachu")
+                {
+                    float mejI = Vector2.Distance(new Vector2(nx, ny), new Vector2(-0.32f, -0.14f));
+                    float mejD = Vector2.Distance(new Vector2(nx, ny), new Vector2(0.32f, -0.14f));
+                    if (mejI < 0.09f || mejD < 0.09f)
+                        c = new Color(0.95f, 0.16f, 0.16f);
+                }
+                else if (id == "chopper")
+                {
+                    if (Vector2.Distance(new Vector2(nx, ny), new Vector2(0f, -0.10f)) < 0.09f)
+                        c = new Color(0.14f, 0.46f, 0.92f);
+                }
+
+                if (id != "hello_kitty" && ny < -0.14f && ny > -0.22f && Mathf.Abs(nx) < 0.18f)
                 {
                     c = new Color(0.12f, 0.09f, 0.08f);
                 }
