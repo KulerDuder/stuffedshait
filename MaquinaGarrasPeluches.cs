@@ -5,20 +5,22 @@ public static class MaquinaGarrasPeluches
 {
     public static void GenerarTodosAmontonados(Transform raizMaquina)
     {
-        // Zona de munecos ampliada: X de -0.875 a +1.725 (6 columnas x 4 capas para 23 peluches)
-        float[] posicionesX = { -0.58f, -0.15f, 0.28f, 0.71f, 1.14f, 1.46f };
-        float[] posicionesZ = { -0.42f, 0.00f, 0.42f };
+        // Zona de munecos: X de -0.835 a +1.725 (7 columnas x 4 capas = 28 peluches por debajo de la garra)
+        float[] posicionesX = { -0.62f, -0.26f, 0.10f, 0.46f, 0.82f, 1.18f, 1.50f };
+        float[] posicionesZ = { -0.45f, 0.00f, 0.45f };
 
         var lista = MaquinaGarrasConfig.CATALOGO_PELUCHES;
+        int columnas = posicionesX.Length;
+
         for (int i = 0; i < lista.Length; i++)
         {
             var m = lista[i];
-            int capa = i / 6;
-            int idxEnCapa = i % 6;
+            int capa = i / columnas;
+            int idxEnCapa = i % columnas;
 
-            float xLocal = posicionesX[idxEnCapa] + Random.Range(-0.05f, 0.05f);
+            float xLocal = posicionesX[idxEnCapa] + Random.Range(-0.04f, 0.04f);
             float zLocal = posicionesZ[(idxEnCapa + capa) % posicionesZ.Length] + Random.Range(-0.05f, 0.05f);
-            float yLocal = 1.24f + (capa * 0.28f);
+            float yLocal = 1.22f + (capa * 0.25f);
 
             MunecoRagdollSack.CrearMunecoSack(
                 m.id,
@@ -30,7 +32,7 @@ public static class MaquinaGarrasPeluches
                 raizMaquina);
 
             AlbumMunecos.Instance?.RegistrarEnCatalogo(
-                m.id, m.nombre, m.descripcion, m.colorTela, m.colorOjos, m.categoria);
+                m.id, m.nombre, m.descripcion, m.colorTela, m.colorOjos, m.categoria, m.tipoAccesorio);
         }
     }
 

@@ -12,7 +12,7 @@ public class MaquinaGarras : MonoBehaviour
     public float desplazamientoLateralEnPared = 0f;
 
     [Header("Parametros de Juego (En Tickets)")]
-    [SerializeField] private int costeTickets = 3;
+    [SerializeField] private int costeTickets = 1;
     public float distanciaInteraccion = 4.2f;
 
     [Header("Fisicas de la Garra")]
@@ -32,7 +32,7 @@ public class MaquinaGarras : MonoBehaviour
 
     void Awake()
     {
-        costeTickets = 3;
+        costeTickets = 1;
 
         transform.position = Vector3.zero;
         transform.rotation = Quaternion.identity;
@@ -91,7 +91,8 @@ public class MaquinaGarras : MonoBehaviour
             {
                 if (cabina.textoDisplay != null)
                 {
-                    cabina.textoDisplay.text = $"NECESITAS {costeTickets} TICKETS";
+                    string etiquetaTickets = costeTickets == 1 ? "1 TICKET" : $"{costeTickets} TICKETS";
+                    cabina.textoDisplay.text = $"NECESITAS {etiquetaTickets}";
                     cabina.textoDisplay.color = Color.red;
                 }
                 return;
@@ -107,9 +108,10 @@ public class MaquinaGarras : MonoBehaviour
 
         if (cabina.textoDisplay != null)
         {
+            string etiquetaTickets = costeTickets == 1 ? "1 TICKET" : $"{costeTickets} TICKETS";
             cabina.textoDisplay.text = activar
                 ? "WASD: MOVER | ESPACIO: BAJAR GARRA"
-                : $"PULSA [E] ({costeTickets} TICKETS)";
+                : $"PULSA [E] ({etiquetaTickets})";
             cabina.textoDisplay.color = activar ? new Color(0.3f, 1f, 0.5f) : new Color(1f, 0.88f, 0.35f);
         }
     }

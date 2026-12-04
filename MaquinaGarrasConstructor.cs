@@ -417,8 +417,9 @@ public static class MaquinaGarrasConstructor
         txtObj.transform.localRotation = Quaternion.Euler(0f, 180f, 0f);
         txtObj.transform.localScale = new Vector3(0.026f, 0.026f, 0.026f);
 
+        string etiquetaTickets = costeTickets == 1 ? "1 TICKET" : $"{costeTickets} TICKETS";
         refs.textoDisplay = txtObj.AddComponent<TextMesh>();
-        refs.textoDisplay.text = $"PULSA [E] ({costeTickets} TICKETS)";
+        refs.textoDisplay.text = $"PULSA [E] ({etiquetaTickets})";
         refs.textoDisplay.fontSize = 44;
         refs.textoDisplay.fontStyle = FontStyle.Bold;
         refs.textoDisplay.alignment = TextAlignment.Center;

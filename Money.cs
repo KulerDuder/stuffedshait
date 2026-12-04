@@ -7,7 +7,7 @@ public class Money : MonoBehaviour
     public static Money Instance { get; private set; }
 
     [Header("Configuracion Economica")]
-    public long dineroInicial = 1000000;
+    public long dineroInicial = 100;
     public string simboloMoneda = "$";
 
     [Header("Estilo Visual HUD")]

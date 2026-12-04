@@ -106,7 +106,7 @@ public static class MaquinaGarrasConfig
             "Diseño redondo con alas pequeñas, rayas suaves y tacto muy mullido.",
             new Color(0.98f, 0.82f, 0.18f), new Color(0.08f, 0.07f, 0.06f), "Abeja"),
 
-        // 10 nuevos de cultura pop, anime y videojuegos
+        // 10 de cultura pop, anime y videojuegos
         new DefinicionPeluche("totoro", "Totoro (Mi Vecino Totoro)", "Cultura pop y anime",
             "Espíritu del bosque gris, gordito y muy esponjoso, ideal para abrazar.",
             new Color(0.52f, 0.54f, 0.58f), new Color(0.08f, 0.08f, 0.09f), "Totoro"),
@@ -145,7 +145,28 @@ public static class MaquinaGarrasConfig
 
         new DefinicionPeluche("grogu", "Grogu / Baby Yoda (Star Wars)", "Cultura pop y anime",
             "Criatura verde de ojos grandes, orejas puntiagudas y túnica beige.",
-            new Color(0.56f, 0.74f, 0.44f), new Color(0.06f, 0.06f, 0.07f), "Grogu")
+            new Color(0.56f, 0.74f, 0.44f), new Color(0.06f, 0.06f, 0.07f), "Grogu"),
+
+        // 5 nuevos especiales (personajes históricos y mariquita)
+        new DefinicionPeluche("lincoln", "Abraham Lincoln", "Historia",
+            "Con su inseparable sombrero de copa alto, levita negra y barba clásica.",
+            new Color(0.14f, 0.14f, 0.16f), new Color(0.06f, 0.06f, 0.07f), "Lincoln"),
+
+        new DefinicionPeluche("mozart", "W. A. Mozart", "Historia",
+            "Genio de Salzburgo con casaca burdeos, chorreras y peluca empolvada con rizos.",
+            new Color(0.68f, 0.14f, 0.24f), new Color(0.06f, 0.06f, 0.07f), "Mozart"),
+
+        new DefinicionPeluche("einstein", "Albert Einstein", "Ciencia",
+            "Físico genial con su suéter cómodo, bigote espeso y melena blanca alborotada.",
+            new Color(0.46f, 0.45f, 0.48f), new Color(0.06f, 0.06f, 0.07f), "Einstein"),
+
+        new DefinicionPeluche("napoleon", "Napoleón Bonaparte", "Historia",
+            "Emperador en miniatura con casaca azul, charreteras doradas y bicornio tricolor.",
+            new Color(0.14f, 0.22f, 0.46f), new Color(0.06f, 0.06f, 0.07f), "Napoleon"),
+
+        new DefinicionPeluche("mariquita", "Mariquita de la Suerte", "Naturaleza",
+            "Bichito gordito y adorable con lunares negros, mejillas rosas y antenitas suaves.",
+            new Color(0.92f, 0.16f, 0.22f), new Color(0.06f, 0.06f, 0.07f), "Mariquita")
     };
 
     public static GameObject CrearBloque(string nombre, Vector3 posLocal, Vector3 escala, Material mat, Transform padre)
